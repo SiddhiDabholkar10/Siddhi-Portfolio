@@ -23,15 +23,18 @@ const StyledProject = styled.li`
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
 
+  /* On phones each project is one card: picture on top, text below */
   @media (max-width: 768px) {
-    ${({ theme }) => theme.mixins.boxShadow};
+    ${({ theme }) => theme.mixins.card};
+    grid-gap: 0;
+    overflow: hidden;
   }
 
   &:not(:last-of-type) {
     margin-bottom: 100px;
 
     @media (max-width: 768px) {
-      margin-bottom: 70px;
+      margin-bottom: 40px;
     }
 
     @media (max-width: 480px) {
@@ -49,11 +52,7 @@ const StyledProject = styled.li`
       }
       @media (max-width: 768px) {
         grid-column: 1 / -1;
-        padding: 40px 40px 30px;
         text-align: left;
-      }
-      @media (max-width: 480px) {
-        padding: 25px 25px 20px;
       }
     }
     .project-tech-list {
@@ -106,17 +105,13 @@ const StyledProject = styled.li`
     }
 
     @media (max-width: 768px) {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100%;
       grid-column: 1 / -1;
-      padding: 40px 40px 30px;
-      z-index: 5;
+      grid-row: 2;
+      padding: 30px 30px 20px;
     }
 
     @media (max-width: 480px) {
-      padding: 30px 25px 20px;
+      padding: 25px 20px 15px;
     }
   }
 
@@ -165,7 +160,7 @@ const StyledProject = styled.li`
     text-align: left;
 
     @media (max-width: 768px) {
-      padding: 20px 0;
+      padding: 15px 0 5px;
       border: 0;
       background-color: transparent;
       box-shadow: none;
@@ -268,10 +263,11 @@ const StyledProject = styled.li`
     position: relative;
     z-index: 1;
 
-    @media (max-width: 750px) {
+    @media (max-width: 768px) {
       grid-column: 1 / -1;
-      height: 80%;
-      opacity: 0.25;
+      grid-row: 1;
+      border-radius: 0;
+      box-shadow: none;
     }
 
     border-radius: var(--border-radius);
@@ -283,6 +279,13 @@ const StyledProject = styled.li`
       overflow: hidden;
       border: 1px solid var(--lightest-navy);
       border-radius: var(--border-radius);
+
+      @media (max-width: 768px) {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-width: 0 0 1px;
+        border-radius: 0;
+      }
     }
 
     @media (hover: hover) and (min-width: 769px) {
@@ -299,10 +302,13 @@ const StyledProject = styled.li`
       transition: transform 0.6s var(--easing);
 
       @media (max-width: 768px) {
-        object-fit: cover;
-        width: auto;
+        display: block;
+        width: 100%;
         height: 100%;
-        filter: brightness(50%);
+
+        img {
+          object-position: top;
+        }
       }
     }
   }

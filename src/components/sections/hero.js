@@ -9,7 +9,7 @@ const StyledHeroSection = styled.section`
   flex-direction: column;
   align-items: centre;
   min-height: 100vh;
-  padding: var(--nav-height) 0;
+  padding: calc(var(--nav-height) + clamp(35px, 11vh, 90px)) 0 60px;
 
   h1 {
     margin: 0 0 30px 4px;

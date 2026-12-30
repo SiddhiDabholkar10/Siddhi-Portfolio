@@ -1,7 +1,7 @@
 ---
 date: '1'
 title: 'PaperPilot AI'
-cover: '../Picture6.png'
+cover: '../Picture5.png'
 github: 'https://github.com/SiddhiDabholkar10/PaperPilot'
 tech:
   - Python
