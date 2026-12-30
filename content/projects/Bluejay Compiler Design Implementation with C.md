@@ -1,14 +1,14 @@
 ---
-date: '5'
-title: 'Bluejay Compiler Design Implementation with C'
-github: 'https://github.com/SiddhiDabholkar10/Bluejay-Compiler-Design-with-C.git'
-external : ''
+date: '6'
+title: 'Bluejay Compiler'
+github: 'https://github.com/SiddhiDabholkar10/Bluejay-Compiler-Design-with-C'
+external: ''
 tech:
   - C
-  - MIPS
-  - Compiler Design
-
+  - Flex
+  - Yacc
+  - Make
 showInProjects: true
 ---
 
-Built a compiler for the Bluejay language in C: covering lexical analysis (Flex), parsing (Yacc), semantic analysis, AST construction, and MIPS code generation.
+**A compiler front end in C** for Bluejay, a statically typed language. It tokenizes with Flex, parses with Yacc into an abstract syntax tree, then **resolves symbols, checks types and lays out stack frames** for function calls.

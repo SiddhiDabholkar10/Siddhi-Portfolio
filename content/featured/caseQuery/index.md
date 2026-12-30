@@ -1,20 +1,18 @@
 ---
-date: '2'
-title: 'caseQuery - Legal RAG Assistant'
+date: '4'
+title: 'CaseQuery'
 cover: '../Picture1.jpeg'
-github: 'https://github.com/SiddhiDabholkar10/caseQuery.git'
-
+github: 'https://github.com/SiddhiDabholkar10/caseQuery'
 tech:
-  - Python 
+  - Python
   - FAISS
-  - Sentence-Transformers
+  - Sentence Transformers
   - BM25
-  - OpenRouter API (Meta-Llama)
- 
-  
+  - Llama
 ---
-- Built CaseQuery, a legal RAG-based question answering system over CUAD contracts and Illinois case law (CAP), enabling grounded, citation-linked answers from retrieved context.
 
-- Developed an end-to-end pipeline to unify, chunk, and index documents, using FAISS dense retrieval and a BM25 baseline for comparison, and designed prompting that injects top-k passages with metadata while enforcing answer-only-from-context to reduce hallucinations.
+**An AI assistant that answers legal questions using real contracts and court opinions.**
 
-- Integrated Meta-Llama via OpenRouter into an interactive Uvicorn-served applicationfor RAG vs. zero-shot evaluation and measured performance using Recall@k, MRR, ROUGE-L, and BERTScore, achieving 0.23 ROUGE-L / 0.857 BERTScore for RAG vs. 0.153 / 0.848 for zero-shot.
+- **The problem:** one answer can be buried in hundreds of pages.
+- **What I built:** a search tool over **510 business contracts** and Illinois court opinions. It finds the relevant passages, **answers only from them and points to the source**.
+- **The result:** on a test question set, its answers were **closer to the reference answers** than the same AI model working without the documents.

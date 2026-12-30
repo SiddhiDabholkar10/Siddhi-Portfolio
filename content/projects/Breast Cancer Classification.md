@@ -1,13 +1,15 @@
 ---
 date: '4'
-title: 'Breast Cancer Classification with Deep Learning'
-github: 'https://github.com/SiddhiDabholkar10/caseQuery.git'
-external : ''
+title: 'Breast Cancer Image Classifier'
+github: 'https://github.com/SiddhiDabholkar10/Breast-Cancer-Image-Classification'
+external: ''
 tech:
-  - Python - Numpy, Pandas, Seaborn, Keras, Tensorflow, Pillow
-  - CNN, Jupyter Notebook
-
+  - Python
+  - TensorFlow
+  - Keras
+  - FastAPI
+  - React
 showInProjects: true
 ---
 
-Built a CNN to classify 500+ breast tissue biopsy images as benign or malignant, achieving 88.54% accuracy. Applied preprocessing and augmentation via NumPy and Pillow, and deployed a React.js + FastAPI web app with TensorFlow inference for real-time predictions - evaluated using precision, recall, and F1-score.
+A **convolutional neural network** that classifies biopsy images as benign or malignant with **88.54% accuracy**, trained on 500+ images with preprocessing and augmentation. Served through **FastAPI with a React app** for real-time predictions. Built for learning, not medical use.

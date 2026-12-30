@@ -91,23 +91,25 @@ const Contact = () => {
 
   return (
     <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What’s Next?</h2>
+      <h2 className="numbered-heading overline">What's next?</h2>
 
-      <h2 className="title">Get In Touch</h2>
+      <h2 className="title">Let's talk</h2>
 
       <p>
-      I'm actively seeking full-time Software Engineering opportunities! My inbox is always open, so if you have an opportunity or just want to connect, feel free to reach out!
+        I'm looking for software engineering roles, especially in backend, full stack or AI,
+        full-time or contract. If you're hiring, or just want to talk about a project, send me a
+        note.
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>
-        Say Hello
+        Say hello
       </a>
       <div className="connect-link">
-        Connect with me at
+        LinkedIn
         <a href="https://www.linkedin.com/in/siddhi-dabholkar10/" target="_blank" rel="noopener noreferrer">
           <IconLinkedin />
         </a>
-           &nbsp; Take a look at my GitHub profile 
+        &nbsp;&nbsp;GitHub
         <a href="https://github.com/SiddhiDabholkar10" target="_blank" rel="noopener noreferrer">
           <IconGitHub/>
         </a>

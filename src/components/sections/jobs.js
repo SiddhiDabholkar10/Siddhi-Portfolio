@@ -1,25 +1,25 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useStaticQuery, graphql } from 'gatsby';
 import { CSSTransition } from 'react-transition-group';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { srConfig } from '@config';
 import { KEY_CODES } from '@utils';
 import sr from '@utils/sr';
 import { usePrefersReducedMotion } from '@hooks';
 
+const panelIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+`;
+
 const StyledJobsSection = styled.section`
-  padding-top: 120px;
- 
   .inner {
     display: flex;
 
     @media (max-width: 600px) {
       display: block;
-    }
-
-    // Prevent container from jumping
-    @media (min-width: 700px) {
-      min-height: 340px;
     }
   }
 `;
@@ -27,6 +27,7 @@ const StyledJobsSection = styled.section`
 const StyledTabList = styled.div`
   position: relative;
   z-index: 3;
+  flex: none;
   width: max-content;
   padding: 0;
   margin: 0;
@@ -72,39 +73,72 @@ const StyledTabButton = styled.button`
   ${({ theme }) => theme.mixins.link};
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   width: 100%;
   height: var(--tab-height);
-  padding: 0 20px 2px;
+  padding: 0 18px;
   border-left: 2px solid var(--lightest-navy);
-  background-color: transparent;
-  color: ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--slate)')};
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  background-color: ${({ isActive }) => (isActive ? 'var(--tab-background)' : 'var(--light-navy)')};
+  color: ${({ isActive }) => (isActive ? 'var(--tab-text)' : 'var(--lightest-slate)')};
   font-family: var(--font-mono);
-  font-size: var(--fz-xs);
+  font-size: var(--fz-md);
+  line-height: 1.25;
   text-align: left;
   white-space: nowrap;
 
-  @media (max-width: 768px) {
-    padding: 0 15px 2px;
+  &:not(:last-of-type) {
+    margin-bottom: var(--tab-gap);
   }
-  @media (max-width: 600px) {
-    ${({ theme }) => theme.mixins.flexCenter};
-    flex: 0 0 160px; 
-    width: 160px; 
-    min-width: 160px; 
-    height: auto; 
-    min-height: 60px; 
-    padding: 10px 12px; 
-    border-left: 0;
-    border-bottom: 2px solid var(--lightest-navy);
-    text-align: center;
-    white-space: normal; 
-    line-height: 1.4; 
-    font-size: 11px; 
+
+  /* Small green arrow on the selected tab only */
+  &:after {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    opacity: ${({ isActive }) => (isActive ? 1 : 0)};
+    transform: translateX(${({ isActive }) => (isActive ? 0 : '-6px')}) rotate(45deg);
+    transition: var(--transition);
   }
 
   &:hover,
   &:focus {
-    background-color: var(--light-navy);
+    color: ${({ isActive }) => (isActive ? 'var(--tab-text)' : 'var(--green)')};
+    background-color: ${({ isActive }) =>
+    isActive ? 'var(--tab-background)' : 'var(--lightest-navy)'};
+  }
+
+  @media (max-width: 768px) {
+    max-width: 210px;
+    padding: 0 15px;
+    font-size: var(--fz-sm);
+    white-space: normal;
+  }
+  @media (max-width: 600px) {
+    justify-content: center;
+    flex: 0 0 var(--tab-width);
+    width: var(--tab-width);
+    height: auto;
+    min-height: 60px;
+    padding: 10px 6px;
+    border-left: 0;
+    border-bottom: 2px solid var(--lightest-navy);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    text-align: center;
+    white-space: normal;
+
+    &:not(:last-of-type) {
+      margin-right: var(--tab-gap);
+      margin-bottom: 0;
+    }
+
+    &:after {
+      display: none;
+    }
   }
 `;
 
@@ -117,9 +151,10 @@ const StyledHighlight = styled.div`
   height: var(--tab-height);
   border-radius: var(--border-radius);
   background: var(--green);
-  transform: translateY(calc(${({ activeTabId }) => activeTabId} * var(--tab-height)));
-  transition: transform 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-  transition-delay: 0.1s;
+  transform: translateY(
+    calc(${({ activeTabId }) => activeTabId} * (var(--tab-height) + var(--tab-gap)))
+  );
+  transition: transform 0.35s var(--easing);
 
   @media (max-width: 600px) {
     top: auto;
@@ -128,7 +163,9 @@ const StyledHighlight = styled.div`
     max-width: var(--tab-width);
     height: 2px;
     margin-left: 50px;
-    transform: translateX(calc(${({ activeTabId }) => activeTabId} * var(--tab-width)));
+    transform: translateX(
+    calc(${({ activeTabId }) => activeTabId} * (var(--tab-width) + var(--tab-gap)))
+  );
   }
   @media (max-width: 480px) {
     margin-left: 25px;
@@ -138,9 +175,8 @@ const StyledHighlight = styled.div`
 const StyledTabPanels = styled.div`
   position: relative;
   width: 100%;
-  margin-left: 20px;
-  
-  text-align: justify;
+  min-width: 0;
+  margin-left: 30px;
 
   @media (max-width: 600px) {
     margin-left: 0;
@@ -152,6 +188,7 @@ const StyledTabPanel = styled.div`
   width: 100%;
   height: auto;
   padding: 10px 5px;
+  animation: ${panelIn} 0.35s var(--easing);
 
   ul {
     ${({ theme }) => theme.mixins.fancyList};
@@ -160,7 +197,7 @@ const StyledTabPanel = styled.div`
   h3 {
     margin-bottom: 2px;
     font-size: var(--fz-xxl);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.3;
     text-align: left;
 
@@ -176,6 +213,39 @@ const StyledTabPanel = styled.div`
     color: var(--light-slate);
     font-family: var(--font-mono);
     font-size: var(--fz-xs);
+  }
+
+  .stack {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--lightest-navy);
+    font-family: var(--font-mono);
+
+    h4 {
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: var(--fz-xs);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      font-size: var(--fz-xs);
+    }
+
+    li {
+      margin: 0;
+      padding: 0;
+      color: var(--light-slate);
+      white-space: nowrap;
+
+      &:before {
+        content: none;
+      }
+    }
   }
 
   @media (max-width: 600px) {
@@ -205,9 +275,11 @@ const Jobs = () => {
             frontmatter {
               title
               company
+              tab
               location
               range
               url
+              tech
             }
             html
           }
@@ -273,13 +345,13 @@ const Jobs = () => {
 
   return (
     <StyledJobsSection id="jobs" ref={revealContainer}>
-      <h2 className="numbered-heading">Professional Journey</h2>
+      <h2 className="numbered-heading">Experience</h2>
 
       <div className="inner">
         <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>
           {jobsData &&
             jobsData.map(({ node }, i) => {
-              const { title } = node.frontmatter;
+              const { tab } = node.frontmatter;
               return (
                 <StyledTabButton
                   key={i}
@@ -291,7 +363,7 @@ const Jobs = () => {
                   tabIndex={activeTabId === i ? '0' : '-1'}
                   aria-selected={activeTabId === i ? true : false}
                   aria-controls={`panel-${i}`}>
-                  <span>{title}</span>
+                  <span>{tab}</span>
                 </StyledTabButton>
               );
             })}
@@ -302,7 +374,7 @@ const Jobs = () => {
           {jobsData &&
             jobsData.map(({ node }, i) => {
               const { frontmatter, html } = node;
-              const { title, url, company, range } = frontmatter;
+              const { title, url, company, range, tech } = frontmatter;
 
               return (
                 <CSSTransition key={i} in={activeTabId === i} timeout={250} classNames="fade">
@@ -326,6 +398,17 @@ const Jobs = () => {
                     <p className="range">{range}</p>
 
                     <div dangerouslySetInnerHTML={{ __html: html }} />
+
+                    {tech && (
+                      <div className="stack">
+                        <h4 id={`stack-${i}`}>Tech stack</h4>
+                        <ul aria-labelledby={`stack-${i}`}>
+                          {tech.map(name => (
+                            <li key={name}>{name}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </StyledTabPanel>
                 </CSSTransition>
               );

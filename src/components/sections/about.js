@@ -19,30 +19,81 @@ const StyledAboutSection = styled.section`
   }
 `;
 const StyledText = styled.div`
-  ul.skills-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
-    grid-gap: 0 10px;
-    padding: 0;
-    margin: 20px 0 0 0;
-    overflow: hidden;
-    list-style: none;
+  .lead {
+    color: var(--lightest-slate);
+    font-size: var(--fz-xxl);
+    line-height: 1.35;
+  }
+`;
+const StyledSkills = styled.table`
+  width: 100%;
+  margin-top: 60px;
+  border-collapse: collapse;
+  text-align: left;
 
-    li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
+  caption {
+    margin-bottom: 15px;
+    color: var(--lightest-slate);
+    font-size: var(--fz-xxl);
+    font-weight: 600;
+    text-align: left;
+  }
 
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
+  tr {
+    border-top: 1px solid var(--lightest-navy);
+    transition: var(--transition);
+
+    &:last-of-type {
+      border-bottom: 1px solid var(--lightest-navy);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--light-navy);
+
+        th {
+          box-shadow: inset 2px 0 0 var(--green);
+        }
+
+        td {
+          color: var(--lightest-slate);
+        }
       }
+    }
+  }
+
+  th,
+  td {
+    padding: 14px 15px;
+    vertical-align: baseline;
+  }
+
+  th {
+    width: 34%;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: var(--fz-xs);
+    font-weight: 400;
+    transition: var(--transition);
+  }
+
+  td {
+    color: var(--light-slate);
+    font-size: var(--fz-lg);
+    transition: var(--transition);
+  }
+
+  /* On phones each group sits above its tools */
+  @media (max-width: 600px) {
+    th,
+    td {
+      display: block;
+      width: 100%;
+      padding: 12px 0 0;
+    }
+
+    td {
+      padding: 4px 0 12px;
     }
   }
 `;
@@ -81,7 +132,7 @@ const StyledPic = styled.div`
     .img {
       position: relative;
       border-radius: var(--border-radius);
-      
+
       transition: var(--transition);
     }
 
@@ -112,6 +163,15 @@ const StyledPic = styled.div`
   }
 `;
 
+const skills = [
+  ['Programming languages', 'Python, Java, JavaScript, C#, SQL'],
+  ['Web development', 'React, Spring Boot, .NET Core, Flask, FastAPI'],
+  ['Data and reporting', 'PostgreSQL, SQL Server, Redis, Power BI'],
+  ['Artificial intelligence', 'LangGraph, LangChain, Pinecone, AI search (RAG)'],
+  ['Cloud and delivery', 'AWS, Docker, GitHub Actions'],
+  ['Business systems', 'Salesforce, Dynamics 365, JD Edwards, ServiceNow, WalkMe'],
+];
+
 const About = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -124,34 +184,35 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const skills = ['Python','JavaScript','Node.js', 'React','MongoDB','MySQL', 'Java','Data Science', 'Machine Learning','Automation','WalkMe Digital Adoption Platform','Restful API', 'RAG','Vector Databases', 'LangChain','Docker'];
-
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
-      <h2 className="numbered-heading">About Me</h2>
+      <h2 className="numbered-heading">About</h2>
 
       <div className="inner">
         <StyledText>
           <div>
-            <p style={{justifyContent:'center', textAlign:'justify'}}>
-            Hello! My name is Siddhi, a  curious and creative mind currently exploring the limitless possibilities of Computer Science. 
-            I enjoy working across the stack but gravitate toward backend systems and AI-enabled applications, especially ones that do something meaningfully smart. Currently I'm working on ReasonHop,
-             teaching models to chain evidence across documents, and MadMath, a multi-agent math tutor where agents debate their way to the right answer.</p>
-
-            {/* <p>
-            Fast-forward to today, I’ve had the privilege of working as a Software Engineer at Software AG, tackling challenges like optimizing CI/CD pipelines, enhancing system security, and mentoring developers. Currently, as a Master’s student in Computer Science, I’m focused on building scalable, accessible, and user-centric products while advancing my skills in data science and full-stack development.
+            <p className="lead">
+              I'm Siddhi, a software engineer who enjoys finding out why something is broken almost
+              as much as fixing it.
             </p>
 
             <p>
-            I’ve also built apps like a note management system and an employee info store, leveraging technologies like React, Node.js, and Docker to create seamless user experiences.
-            </p> */}
+              I started at LTIMindtree, building step-by-step guidance inside the systems that sales
+              and billing teams used every day. Running test calls with more than 50 billing staff
+              at a time taught me that good software starts with how people actually work.
+            </p>
 
-            <p>Here are a few technologies I’ve been working with recently:</p>
+            <p>
+              Since then I've worked on credit management software at Bectran and nursing home data
+              at Helios Healthcare Advisors, where the numbers have to be right before anyone makes
+              a decision with them.
+            </p>
+
+            <p>
+              Outside work, I'm building PaperPilot, an AI research assistant that checks its own
+              sources, and SmartApplicationBot, a job tracker that updates itself by reading email.
+            </p>
           </div>
-
-          <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
-          </ul>
         </StyledText>
 
         <StyledPic>
@@ -167,6 +228,18 @@ const About = () => {
           </div>
         </StyledPic>
       </div>
+
+      <StyledSkills>
+        <caption>What I work with</caption>
+        <tbody>
+          {skills.map(([group, tools]) => (
+            <tr key={group}>
+              <th scope="row">{group}</th>
+              <td>{tools}</td>
+            </tr>
+          ))}
+        </tbody>
+      </StyledSkills>
     </StyledAboutSection>
   );
 };

@@ -23,15 +23,18 @@ const StyledProject = styled.li`
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
 
+  /* On phones each project is one card: picture on top, text below */
   @media (max-width: 768px) {
-    ${({ theme }) => theme.mixins.boxShadow};
+    ${({ theme }) => theme.mixins.card};
+    grid-gap: 0;
+    overflow: hidden;
   }
 
   &:not(:last-of-type) {
     margin-bottom: 100px;
 
     @media (max-width: 768px) {
-      margin-bottom: 70px;
+      margin-bottom: 40px;
     }
 
     @media (max-width: 480px) {
@@ -49,18 +52,19 @@ const StyledProject = styled.li`
       }
       @media (max-width: 768px) {
         grid-column: 1 / -1;
-        padding: 40px 40px 30px;
         text-align: left;
-      }
-      @media (max-width: 480px) {
-        padding: 25px 25px 20px;
       }
     }
     .project-tech-list {
       justify-content: flex-end;
+      padding: 0 0 0 18%;
 
+      @media (max-width: 1080px) {
+        padding-left: 40%;
+      }
       @media (max-width: 768px) {
         justify-content: flex-start;
+        padding: 0;
       }
 
       li {
@@ -101,17 +105,13 @@ const StyledProject = styled.li`
     }
 
     @media (max-width: 768px) {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100%;
       grid-column: 1 / -1;
-      padding: 40px 40px 30px;
-      z-index: 5;
+      grid-row: 2;
+      padding: 30px 30px 20px;
     }
 
     @media (max-width: 480px) {
-      padding: 30px 25px 20px;
+      padding: 25px 20px 15px;
     }
   }
 
@@ -152,24 +152,25 @@ const StyledProject = styled.li`
   }
 
   .project-description {
-    ${({ theme }) => theme.mixins.boxShadow};
-    position: relative;
+    ${({ theme }) => theme.mixins.card};
     z-index: 2;
     padding: 25px;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
     color: var(--light-slate);
     font-size: var(--fz-lg);
-    
-    
+    text-align: left;
 
     @media (max-width: 768px) {
-      padding: 20px 0;
+      padding: 15px 0 5px;
+      border: 0;
       background-color: transparent;
       box-shadow: none;
 
       &:hover {
         box-shadow: none;
+      }
+
+      &:before {
+        display: none;
       }
     }
 
@@ -177,9 +178,13 @@ const StyledProject = styled.li`
       ${({ theme }) => theme.mixins.inlineLink};
     }
 
-    strong {
-      color: var(--white);
-      font-weight: normal;
+    ul {
+      padding-left: 20px;
+      text-align: left;
+    }
+
+    p {
+      margin-bottom: 15px;
     }
 
     ul li {
@@ -193,7 +198,7 @@ const StyledProject = styled.li`
     position: relative;
     z-index: 2;
     margin: 25px 0 10px;
-    padding: 0;
+    padding: 0 18% 0 0; /* Keeps the list clear of the image beside it */
     list-style: none;
 
     li {
@@ -204,8 +209,13 @@ const StyledProject = styled.li`
       white-space: nowrap;
     }
 
+    @media (max-width: 1080px) {
+      padding-right: 40%;
+    }
+
     @media (max-width: 768px) {
       margin: 10px 0;
+      padding: 0;
 
       li {
         margin: 0 10px 5px 0;
@@ -253,57 +263,52 @@ const StyledProject = styled.li`
     position: relative;
     z-index: 1;
 
-    @media (max-width: 750px) {
+    @media (max-width: 768px) {
       grid-column: 1 / -1;
-      height: 80%;
-      opacity: 0.25;
+      grid-row: 1;
+      border-radius: 0;
+      box-shadow: none;
     }
 
+    border-radius: var(--border-radius);
+
     a {
+      display: block;
       width: 100%;
       height: 100%;
-      background-color: var(--green);
+      overflow: hidden;
+      border: 1px solid var(--lightest-navy);
       border-radius: var(--border-radius);
-      vertical-align: middle;
 
-      &:hover,
-      &:focus {
-        background: transparent;
-        outline: 0;
+      @media (max-width: 768px) {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        border-width: 0 0 1px;
+        border-radius: 0;
+      }
+    }
 
-        &:before,
-        .img {
-          background: transparent;
-          filter: none;
-        }
+    @media (hover: hover) and (min-width: 769px) {
+      &:hover a {
+        border-color: var(--green-line);
       }
 
-      &:before {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 3;
-        transition: var(--transition);
-        background-color: var(--navy);
-        mix-blend-mode: screen;
+      &:hover .img {
+        transform: scale(1.03);
       }
     }
 
     .img {
-      border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
+      transition: transform 0.6s var(--easing);
 
       @media (max-width: 768px) {
-        object-fit: cover;
-        width: auto;
+        display: block;
+        width: 100%;
         height: 100%;
-        filter: grayscale(100%) contrast(1) brightness(50%);
+
+        img {
+          object-position: top;
+        }
       }
     }
   }
@@ -353,7 +358,7 @@ const Featured = () => {
   return (
     <section id="projects">
       <h2 className="numbered-heading" ref={revealTitle}>
-        Projects I’ve Built
+        Projects
       </h2>
 
       <StyledProjectsGrid>
@@ -374,14 +379,7 @@ const Featured = () => {
                     </h3>
 
                     <div
-                      className="project-description"
-                      style={{
-                        alignItems: 'center', // Optional: Centers the items
-                        textAlign: 'justify', // Optional: Aligns the items to the left
-                        justifyContent: 'center', // Optional: Centers the items
-                        alignContent: 'center', // Optional: Centers the items
-                        // Optional: Adds padding around the content
-                      }}
+                      className="project-description glow"
                       dangerouslySetInnerHTML={{ __html: html }}
                     />
 

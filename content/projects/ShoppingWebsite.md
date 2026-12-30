@@ -1,16 +1,16 @@
 ---
 date: '2'
-title: 'LTIkart E-Commerce Application'
-github: 'https://github.com/SiddhiDabholkar10/Shopping-Website---.Net.git'
-external : ''
+title: 'DashKart'
+github: 'https://github.com/SiddhiDabholkar10/Shopping-Website---.Net'
+external: ''
 tech:
-  - C#
-  - TypeScript
-  - Angular
+  - 'C#'
   - ASP.NET Core
-  - MySQL
-
+  - Entity Framework Core
+  - Angular
+  - TypeScript
+  - SQL Server
 showInProjects: true
 ---
 
-Developed a scalable .NET Core web application with Angular for the front end, designed to optimize the distribution and transaction processes for handcrafted artifacts, creating a direct marketplace for rural businesses. Implemented MVC (Model-View-Controller) architecture to improve code maintainability, enhance the separation of concerns, and facilitate easier debugging and updates over time.
+**A marketplace for handcrafted goods.** An **ASP.NET Core API** with Entity Framework Core and SQL Server supports **separate customer, retailer and admin roles**, with an Angular front end for products, carts, wishlists and orders.

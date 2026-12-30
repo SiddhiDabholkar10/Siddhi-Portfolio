@@ -1,22 +1,20 @@
 ---
-date: '5'
-title: 'Build NYC Analytics'
+date: '3'
+title: 'BuildNYC Analytics'
 cover: '../Picture2.jpg'
-github: 'https://github.com/SiddhiDabholkar10/Build-NYC-Analytics.git'
+github: 'https://github.com/SiddhiDabholkar10/Build-NYC-Analytics'
 external: 'https://siddhidabholkar10.github.io/Build-NYC-Analytics-Dashboard/'
-
 tech:
+  - Python
+  - pandas
+  - scikit-learn
   - Altair
-  - Vegalite 
-  - Scikit Learn
-  -  Github Pages
-
+  - Vega-Lite
+  - GitHub Pages
 ---
 
-- Built an interactive analytics website to explore NYC Department of Buildings filings at scale, turning raw permit data into an explorable, user-friendly dashboard.
-- Generated and visualized text embeddings for filing/work descriptions to surface thematic clusters and similarity patterns, comparing dimensionality-reduction choices (e.g., PCA vs UMAP) for clarity and interpretability.
-- Implemented coordinated, linked visualizations (scatter + filters/brush selections + detail views) so users can drill from citywide trends down to specific subsets quickly.
-- Designed a clean data pipeline to preprocess, sample, and export embedding + metadata tables optimized for fast client-side rendering and smooth interactions.
+**An interactive dashboard of New York City building permits, from citywide trends down to one neighborhood.**
 
-
-
+- **The problem:** the city's permit data is huge, messy and hard to read.
+- **What I built:** linked charts and a map that visitors can filter, from **811,000 records** cleaned down to about 680,000.
+- **What it shows:** requests peak in **spring and late summer**, and **new buildings wait longest** for approval.

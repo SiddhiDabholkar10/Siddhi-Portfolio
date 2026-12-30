@@ -1,9 +1,9 @@
 import { css } from 'styled-components';
 
 const button = css`
-  color: var(--green);
-  background-color: transparent;
-  border: 1px solid var(--green);
+  color: var(--button-text);
+  background-color: var(--button-background);
+  border: 1px solid var(--button-border);
   border-radius: var(--border-radius);
   font-size: var(--fz-xs);
   font-family: var(--font-mono);
@@ -14,9 +14,11 @@ const button = css`
 
   &:hover,
   &:focus-visible {
+    color: var(--button-text);
     outline: none;
-    box-shadow: 4px 4px 0 0 var(--green);
-    transform: translate(-5px, -5px);
+    background-color: var(--button-hover);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
   }
   &:after {
     display: none !important;
@@ -87,9 +89,9 @@ const mixins = {
   button,
 
   smallButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
+    color: var(--button-text);
+    background-color: var(--button-background);
+    border: 1px solid var(--button-border);
     border-radius: var(--border-radius);
     padding: 0.75rem 1rem;
     font-size: var(--fz-xs);
@@ -100,9 +102,11 @@ const mixins = {
 
     &:hover,
     &:focus-visible {
+      color: var(--button-text);
       outline: none;
-      box-shadow: 3px 3px 0 0 var(--green);
-      transform: translate(-4px, -4px);
+      background-color: var(--button-hover);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
     }
     &:after {
       display: none !important;
@@ -110,9 +114,9 @@ const mixins = {
   `,
 
   bigButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
+    color: var(--button-text);
+    background-color: var(--button-background);
+    border: 1px solid var(--button-border);
     border-radius: var(--border-radius);
     padding: 1.25rem 1.75rem;
     font-size: var(--fz-sm);
@@ -123,9 +127,11 @@ const mixins = {
 
     &:hover,
     &:focus-visible {
+      color: var(--button-text);
       outline: none;
-      box-shadow: 4px 4px 0 0 var(--green);
-      transform: translate(-5px, -5px);
+      background-color: var(--button-hover);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
     }
     &:after {
       display: none !important;
@@ -133,12 +139,28 @@ const mixins = {
   `,
 
   boxShadow: css`
-    box-shadow: 0 10px 30px -15px var(--navy-shadow);
+    box-shadow: var(--shadow-rest);
     transition: var(--transition);
 
     &:hover,
     &:focus-visible {
-      box-shadow: 0 20px 30px -15px var(--navy-shadow);
+      box-shadow: var(--shadow-raised);
+    }
+  `,
+
+  /* Shared card look. Add the "glow" class for the light that follows the mouse. */
+  card: css`
+    position: relative;
+    border: 1px solid var(--lightest-navy);
+    border-radius: var(--border-radius);
+    background-color: var(--light-navy);
+    box-shadow: var(--shadow-rest);
+    transition: var(--transition);
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--green-line);
+      box-shadow: var(--shadow-raised);
     }
   `,
 

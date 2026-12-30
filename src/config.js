@@ -15,7 +15,7 @@ module.exports = {
       url:'https://www.geeksforgeeks.org/user/siddhidabholkar17/'
     },
     {
-      name: 'Twitter',
+      name: 'LeetCode',
       url: 'https://leetcode.com/u/Siddhi_D_10/',
     },
     
@@ -24,29 +24,29 @@ module.exports = {
 
   navLinks: [
     {
-      name: 'About Me',
+      name: 'About',
       url: '/#about',
     },
     {
-      name: 'Work Experience',
+      name: 'Experience',
       url: '/#jobs',
+    },
+    {
+      name: 'Projects',
+      url: '/#projects',
     },
     {
       name: 'Education',
       url: '/#education',
     },
     {
-      name: 'Technical Projects',
-      url: '/#projects',
-    },
-    {
       name: 'Certifications',
       url: '/#certifications',
     },
     {
-      name: 'Contact Me',
+      name: 'Contact',
       url: '/#contact',
-    }
+    },
   ],
 
   colors: {
@@ -55,7 +55,7 @@ module.exports = {
     darkNavy: '#020c1b',
   },
 
-  srConfig: (delay = 200, viewFactor = 0.25) => ({
+  srConfig: (delay = 200, viewFactor = 0.05) => ({
     origin: 'bottom',
     distance: '20px',
     duration: 500,
