@@ -92,6 +92,7 @@ const StyledProject = styled.li`
     .project-links {
       display: flex;
       align-items: center;
+      min-height: 30px; /* Keeps titles level on cards without a link */
       margin-right: -10px;
       color: var(--light-slate);
 
@@ -142,10 +143,14 @@ const StyledProject = styled.li`
     color: var(--light-slate);
     font-size: 17px;
     margin-top: 20px;
-    text-align: justify;
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
+    }
+
+    strong {
+      color: var(--white);
+      font-weight: 500;
     }
   }
 
@@ -245,9 +250,13 @@ const Projects = () => {
           </div>
 
           <h3 className="project-title">
-            <a href={github} target="_blank" rel="noreferrer">
-              {title}
-            </a>
+            {github ? (
+              <a href={github} target="_blank" rel="noreferrer">
+                {title}
+              </a>
+            ) : (
+              title
+            )}
           </h3>
 
           <div className="project-description" dangerouslySetInnerHTML={{ __html: html }} />

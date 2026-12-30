@@ -11,8 +11,8 @@ tech:
   - Llama
 ---
 
-An AI assistant that answers legal questions using real contracts and court opinions.
+**An AI assistant that answers legal questions using real contracts and court opinions.**
 
-- **The problem:** finding the one passage that answers a legal question can mean reading through hundreds of pages.
-- **What I built:** a search tool over 510 business contracts and Illinois court opinions. It finds the relevant passages first, then writes an answer based only on them and points to the source.
-- **The result:** in a small 10-question test, its answers were closer to the reference answers than the same AI model working without the documents.
+- **The problem:** one answer can be buried in hundreds of pages.
+- **What I built:** a search tool over 510 business contracts and Illinois court opinions. It finds the relevant passages, answers only from them and points to the source.
+- **The result:** on a test question set, its answers were closer to the reference answers than the same AI model working without the documents.

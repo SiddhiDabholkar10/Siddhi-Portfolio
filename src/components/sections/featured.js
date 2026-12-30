@@ -58,9 +58,14 @@ const StyledProject = styled.li`
     }
     .project-tech-list {
       justify-content: flex-end;
+      padding: 0 0 0 18%;
 
+      @media (max-width: 1080px) {
+        padding-left: 40%;
+      }
       @media (max-width: 768px) {
         justify-content: flex-start;
+        padding: 0;
       }
 
       li {
@@ -160,8 +165,7 @@ const StyledProject = styled.li`
     background-color: var(--light-navy);
     color: var(--light-slate);
     font-size: var(--fz-lg);
-    
-    
+    text-align: left;
 
     @media (max-width: 768px) {
       padding: 20px 0;
@@ -179,7 +183,12 @@ const StyledProject = styled.li`
 
     strong {
       color: var(--white);
-      font-weight: normal;
+      font-weight: 500;
+    }
+
+    ul {
+      padding-left: 20px;
+      text-align: left;
     }
 
     p {
@@ -197,7 +206,7 @@ const StyledProject = styled.li`
     position: relative;
     z-index: 2;
     margin: 25px 0 10px;
-    padding: 0;
+    padding: 0 18% 0 0; /* Keeps the list clear of the image beside it */
     list-style: none;
 
     li {
@@ -208,8 +217,13 @@ const StyledProject = styled.li`
       white-space: nowrap;
     }
 
+    @media (max-width: 1080px) {
+      padding-right: 40%;
+    }
+
     @media (max-width: 768px) {
       margin: 10px 0;
+      padding: 0;
 
       li {
         margin: 0 10px 5px 0;
@@ -266,48 +280,19 @@ const StyledProject = styled.li`
     a {
       width: 100%;
       height: 100%;
-      background-color: var(--green);
       border-radius: var(--border-radius);
       vertical-align: middle;
-
-      &:hover,
-      &:focus {
-        background: transparent;
-        outline: 0;
-
-        &:before,
-        .img {
-          background: transparent;
-          filter: none;
-        }
-      }
-
-      &:before {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 3;
-        transition: var(--transition);
-        background-color: var(--navy);
-        mix-blend-mode: screen;
-      }
     }
 
     .img {
+      border: 1px solid var(--lightest-navy);
       border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1) brightness(90%);
 
       @media (max-width: 768px) {
         object-fit: cover;
         width: auto;
         height: 100%;
-        filter: grayscale(100%) contrast(1) brightness(50%);
+        filter: brightness(50%);
       }
     }
   }
@@ -379,13 +364,6 @@ const Featured = () => {
 
                     <div
                       className="project-description"
-                      style={{
-                        alignItems: 'center', // Optional: Centers the items
-                        textAlign: 'justify', // Optional: Aligns the items to the left
-                        justifyContent: 'center', // Optional: Centers the items
-                        alignContent: 'center', // Optional: Centers the items
-                        // Optional: Adds padding around the content
-                      }}
                       dangerouslySetInnerHTML={{ __html: html }}
                     />
 

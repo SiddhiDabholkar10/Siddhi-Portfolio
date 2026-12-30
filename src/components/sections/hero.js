@@ -42,6 +42,11 @@ const StyledHeroSection = styled.section`
     text-align: center;
   }
 
+  strong {
+    color: var(--lightest-slate);
+    font-weight: 500;
+  }
+
   .hero-links {
     display: flex;
     flex-wrap: wrap;
@@ -78,10 +83,10 @@ const Hero = () => {
   );
   const four = (
     <p>
-      I'm a software engineer with 3 years of experience in healthcare, finance and enterprise
-      software. I've cut a three-hour business process to 25 minutes, reduced support requests by
-      45%, and built monitoring that alerts the team when something changes or fails in a nightly
-      update of 12 healthcare datasets. I like working closely with the people who use what I build.
+      I'm a software engineer with <strong>3 years of experience</strong> in healthcare, finance and
+      enterprise software. I've cut a <strong>three-hour process to 25 minutes</strong>, reduced{' '}
+      <strong>support requests by 45%</strong>, and built monitoring for a nightly update of{' '}
+      <strong>12 healthcare datasets</strong>.
     </p>
   );
   const five = (

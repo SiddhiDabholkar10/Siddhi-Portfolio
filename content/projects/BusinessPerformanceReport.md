@@ -10,4 +10,4 @@ tech:
 showInProjects: true
 ---
 
-An interactive report where managers can compare project budgets, department costs and team assignments in one place.
+**A Power BI report** that brings employee, department and project data into one model. It uses DAX measures for revenue, budget, project cost and salary cost, with filters by department and project status and a profile panel for each employee.

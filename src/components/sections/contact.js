@@ -97,9 +97,9 @@ const Contact = () => {
       <h2 className="title">Let's talk</h2>
 
       <p>
-        I'm looking for software engineering roles, especially in backend, full stack or AI, and I'm
-        open to both full-time and contract work. I live in New Jersey and I'm happy to relocate. If
-        you're hiring, or just want to talk about a project, send me a note.
+        I'm looking for software engineering roles, especially in backend, full stack or AI,
+        full-time or contract. If you're hiring, or just want to talk about a project, send me a
+        note.
       </p>
 
       <a className="email-link" href={`mailto:${email}`}>

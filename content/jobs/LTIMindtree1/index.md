@@ -8,13 +8,9 @@ range: 'June 2022 - July 2024'
 url: 'https://www.ltimindtree.com/'
 ---
 
-_Built backend services for an online marketplace and automated sales, billing and logistics work for a global manufacturer. Joined as a Graduate Engineering Trainee and became Software Engineer in September 2022._
-
-- **Built features for an online marketplace using microservices,** covering product catalog and vendor registration, with REST APIs that powered its React front end.
-- **Designed the SQL Server database behind the marketplace,** with stored procedures that validate inventory and vendor details, and added automated tests to catch errors before release.
-- **Reduced ServiceNow tickets by 45%** with 80+ WalkMe workflows and JavaScript automations across Salesforce, Dynamics 365 and JD Edwards.
-- **Cut contract renegotiation from about 3 hours to 25 minutes** by guiding sales reps through each step in Dynamics 365. Added checks in JD Edwards that flagged missing details, such as the PO number, before billing.
-- **Rebuilt about 35 WalkMe workflows in under a month** when the client changed its billing process, so billers had working guidance on day one.
-- **Led a team of 3 junior engineers** and worked with sales, billing, logistics and product design teams on sprint planning, releases and user testing with 50+ people at a time.
-
-**Stack:** Microservices, REST APIs, SQL Server, React, JavaScript, jQuery, WalkMe, Salesforce, Dynamics 365, JD Edwards, Azure DevOps
+- **Led the development of digital adoption solutions** for sales, accounting, billing and logistics teams, using WalkMe to simplify training, improve processes, and reduce manual work and streamline operational workflows.
+- Delivered over **80+ in-app automation flows** and walkthroughs leveraging JavaScript, jQuery, and CSS for enterprise platforms like Dynamics 365 CRM, JD Edwards, and Salesforce, leading to a **45% decrease in ServiceNow ticket submissions**.
+- **Collaborated with five cross-functional teams** to define sprint scope, conduct user acceptance testing (UAT), and manage seamless releases within an Agile framework.
+- Utilized WalkMe Insights to generate **actionable analytical reports**, enhancing employee productivity, troubleshooting workflow issues, and improving system reliability.
+- **Built RESTful APIs using Spring Boot and Spring MVC** for a React-based marketplace platform supporting product catalog management, order processing, and vendor registration.
+- **Designed SQL Server schemas, entity relationships, and transactional processes** using Hibernate/JPA, and added JUnit tests across service and repository layers to strengthen data integrity and reduce runtime errors

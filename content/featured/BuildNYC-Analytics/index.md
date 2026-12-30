@@ -13,8 +13,8 @@ tech:
   - GitHub Pages
 ---
 
-An interactive dashboard of New York City building permits, from citywide trends down to one neighborhood.
+**An interactive dashboard of New York City building permits, from citywide trends down to one neighborhood.**
 
-- **The problem:** the city publishes hundreds of thousands of permit records, but the raw data is messy and hard to read.
-- **What I built:** I cleaned 811,000 records down to about 680,000 usable ones and turned them into linked charts and a map that visitors can filter.
-- **What it shows:** requests peak in spring and late summer, mostly for renovations, and new buildings wait longest for approval. A city team could use that to plan staffing.
+- **The problem:** the city's permit data is huge, messy and hard to read.
+- **What I built:** linked charts and a map that visitors can filter, from 811,000 records cleaned down to about 680,000.
+- **What it shows:** requests peak in spring and late summer, and new buildings wait longest for approval.

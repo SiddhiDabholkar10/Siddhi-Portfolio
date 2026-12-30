@@ -19,30 +19,73 @@ const StyledAboutSection = styled.section`
   }
 `;
 const StyledText = styled.div`
-  ul.skills-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
-    grid-gap: 0 10px;
-    padding: 0;
-    margin: 20px 0 0 0;
-    overflow: hidden;
-    list-style: none;
+  .lead {
+    color: var(--lightest-slate);
+    font-size: var(--fz-xxl);
+  }
 
-    li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
+  strong {
+    color: var(--lightest-slate);
+    font-weight: 500;
+  }
+`;
+const StyledSkills = styled.table`
+  width: 100%;
+  margin-top: 60px;
+  border-collapse: collapse;
+  text-align: left;
 
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
-      }
+  caption {
+    margin-bottom: 15px;
+    color: var(--lightest-slate);
+    font-size: var(--fz-xxl);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  tr {
+    border-top: 1px solid var(--lightest-navy);
+    transition: var(--transition);
+
+    &:last-of-type {
+      border-bottom: 1px solid var(--lightest-navy);
+    }
+
+    &:hover {
+      background-color: var(--light-navy);
+    }
+  }
+
+  th,
+  td {
+    padding: 14px 15px;
+    vertical-align: baseline;
+  }
+
+  th {
+    width: 34%;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: var(--fz-sm);
+    font-weight: 400;
+  }
+
+  td {
+    color: var(--light-slate);
+    font-size: var(--fz-lg);
+  }
+
+  /* On phones each group sits above its tools */
+  @media (max-width: 600px) {
+    th,
+    td {
+      display: block;
+      width: 100%;
+      padding: 12px 0 0;
+    }
+
+    td {
+      padding: 4px 0 12px;
     }
   }
 `;
@@ -112,6 +155,15 @@ const StyledPic = styled.div`
   }
 `;
 
+const skills = [
+  ['Programming languages', 'Python, Java, JavaScript, C#, SQL'],
+  ['Web development', 'React, Spring Boot, .NET Core, Flask, FastAPI'],
+  ['Data and reporting', 'PostgreSQL, SQL Server, Redis, Power BI'],
+  ['Artificial intelligence', 'LangGraph, LangChain, Pinecone, AI search (RAG)'],
+  ['Cloud and delivery', 'AWS, Docker, GitHub Actions'],
+  ['Business systems', 'Salesforce, Dynamics 365, JD Edwards, ServiceNow, WalkMe'],
+];
+
 const About = () => {
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -124,28 +176,6 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const skills = [
-    'Python',
-    'Java',
-    'JavaScript',
-    'C#',
-    'SQL',
-    'React',
-    'Spring Boot',
-    '.NET Core',
-    'Flask',
-    'FastAPI',
-    'PostgreSQL',
-    'Power BI',
-    'AWS',
-    'Docker',
-    'LangGraph',
-    'Pinecone',
-    'AI search (RAG)',
-    'Salesforce',
-    'WalkMe',
-  ];
-
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
       <h2 className="numbered-heading">About</h2>
@@ -153,33 +183,30 @@ const About = () => {
       <div className="inner">
         <StyledText>
           <div>
-            <p style={{ textAlign: 'justify' }}>
+            <p className="lead">
               I'm Siddhi, a software engineer who enjoys finding out why something is broken almost
               as much as fixing it.
             </p>
 
-            <p style={{ textAlign: 'justify' }}>
-              I started at LTIMindtree, where I built step-by-step guidance inside the systems that
-              sales and billing teams used every day. Running test calls with more than 50 billing
-              staff at a time taught me that good software starts with how people actually work.
-              Since then I've worked on credit management software at Bectran and nursing home data
-              at Helios Healthcare Advisors, where much of the work is making sure the numbers are
-              right before anyone makes a decision with them.
+            <p>
+              I started at <strong>LTIMindtree</strong>, building step-by-step guidance inside the
+              systems that sales and billing teams used every day. Running test calls with more than
+              50 billing staff at a time taught me that good software starts with how people
+              actually work.
             </p>
 
-            <p style={{ textAlign: 'justify' }}>
-              Outside work, I'm building PaperPilot, an AI research assistant that checks its own
-              sources, and SmartApplicationBot, which keeps a job tracker up to date by reading
-              email. I also used to teach 10th to 12th grade students, and I still explain things a
-              few different ways until one clicks.
+            <p>
+              Since then I've worked on credit management software at <strong>Bectran</strong> and
+              nursing home data at <strong>Helios Healthcare Advisors</strong>, where the numbers
+              have to be right before anyone makes a decision with them.
             </p>
 
-            <p>What I work with:</p>
+            <p>
+              Outside work, I'm building <strong>PaperPilot</strong>, an AI research assistant that
+              checks its own sources, and <strong>SmartApplicationBot</strong>, a job tracker that
+              updates itself by reading email.
+            </p>
           </div>
-
-          <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
-          </ul>
         </StyledText>
 
         <StyledPic>
@@ -195,6 +222,18 @@ const About = () => {
           </div>
         </StyledPic>
       </div>
+
+      <StyledSkills>
+        <caption>What I work with</caption>
+        <tbody>
+          {skills.map(([group, tools]) => (
+            <tr key={group}>
+              <th scope="row">{group}</th>
+              <td>{tools}</td>
+            </tr>
+          ))}
+        </tbody>
+      </StyledSkills>
     </StyledAboutSection>
   );
 };
