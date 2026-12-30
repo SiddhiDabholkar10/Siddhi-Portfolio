@@ -49,17 +49,13 @@ module.exports = {
     },
   ],
 
-  // Put this file in the static folder and restart: the Resume buttons then
-  // appear in the menu, hero and contact sections. Without it they stay hidden.
-  resumeFile: 'Siddhi_Dabholkar_Resume.pdf',
-
   colors: {
     green: '#64ffda',
     navy: '#0a192f',
     darkNavy: '#020c1b',
   },
 
-  srConfig: (delay = 200, viewFactor = 0.25) => ({
+  srConfig: (delay = 200, viewFactor = 0.05) => ({
     origin: 'bottom',
     distance: '20px',
     duration: 500,

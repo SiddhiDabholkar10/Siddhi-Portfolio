@@ -12,4 +12,4 @@ tech:
 showInProjects: true
 ---
 
-A convolutional neural network that classifies biopsy images as benign or malignant with **88.54% accuracy**, trained on 500+ images with preprocessing and augmentation. Served through FastAPI with a React app for real-time predictions. Built for learning, not medical use.
+A **convolutional neural network** that classifies biopsy images as benign or malignant with **88.54% accuracy**, trained on 500+ images with preprocessing and augmentation. Served through **FastAPI with a React app** for real-time predictions. Built for learning, not medical use.

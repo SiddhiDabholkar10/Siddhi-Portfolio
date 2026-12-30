@@ -1,14 +1,10 @@
-const fs = require('fs');
 const config = require('./src/config');
-
-const hasResume = fs.existsSync(`${__dirname}/static/${config.resumeFile}`);
 
 module.exports = {
   siteMetadata: {
     title: 'Siddhi Dabholkar | Software Engineer',
     description:
       'Software engineer with experience in healthcare data, finance and enterprise software. I build reliable tools that save business teams time.',
-    resume: hasResume ? `/${config.resumeFile}` : '', // Empty hides the Resume buttons
     siteUrl: 'https://siddhidabholkar.netlify.app', // No trailing slash allowed!
     // image: '/og.png', // Path to your image you placed in the 'static' folder
     // twitterUsername: '@bchiang7',
@@ -30,7 +26,7 @@ module.exports = {
         background_color: config.colors.darkNavy,
         theme_color: config.colors.navy,
         display: 'minimal-ui',
-        icon: 'src/images/siddhilogo.png',
+        icon: 'src/images/favicon.svg',
       },
     },
     `gatsby-plugin-offline`,

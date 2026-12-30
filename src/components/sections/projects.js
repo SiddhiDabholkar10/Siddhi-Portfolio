@@ -13,6 +13,7 @@ const StyledProjectsSection = styled.section`
   align-items: center;
 
   h2 {
+    margin-top: 10px;
     font-size: clamp(24px, 5vw, var(--fz-heading));
   }
 
@@ -53,7 +54,7 @@ const StyledProject = styled.li`
     &:hover,
     &:focus-within {
       .project-inner {
-        transform: translateY(-7px);
+        transform: translateY(-5px);
       }
     }
   }
@@ -64,22 +65,18 @@ const StyledProject = styled.li`
   }
 
   .project-inner {
-    ${({ theme }) => theme.mixins.boxShadow};
+    ${({ theme }) => theme.mixins.card};
     ${({ theme }) => theme.mixins.flexBetween};
     flex-direction: column;
     align-items: flex-start;
-    position: relative;
     height: 100%;
     padding: 2rem 1.75rem;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
-    transition: var(--transition);
-    overflow: auto;
+    overflow: hidden;
   }
 
   .project-top {
     ${({ theme }) => theme.mixins.flexBetween};
-    margin-bottom: 35px;
+    margin-bottom: 20px;
 
     .folder {
       color: var(--green);
@@ -93,7 +90,7 @@ const StyledProject = styled.li`
       display: flex;
       align-items: center;
       min-height: 30px; /* Keeps titles level on cards without a link */
-      margin-right: -10px;
+      margin-left: -7px;
       color: var(--light-slate);
 
       a {
@@ -117,15 +114,12 @@ const StyledProject = styled.li`
   }
 
   .project-title {
-  text-align: center;
     margin: 0 0 10px;
-    
     color: var(--lightest-slate);
     font-size: var(--fz-xxl);
 
     a {
       position: static;
-      text-align: center;
       &:before {
         content: '';
         display: block;
@@ -141,16 +135,11 @@ const StyledProject = styled.li`
 
   .project-description {
     color: var(--light-slate);
-    font-size: 17px;
-    margin-top: 20px;
+    font-size: var(--fz-lg);
+    margin-top: 15px;
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
-    }
-
-    strong {
-      color: var(--white);
-      font-weight: 500;
     }
   }
 
@@ -226,7 +215,7 @@ const Projects = () => {
     const { github, external, title, tech } = frontmatter;
 
     return (
-      <div className="project-inner">
+      <div className="project-inner glow">
         <header>
           <div className="project-top">
             

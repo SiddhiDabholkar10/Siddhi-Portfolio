@@ -6,6 +6,17 @@ tab: 'UIC'
 location: 'Chicago, IL'
 range: 'June 2025 - May 2026'
 url: 'https://learning.uic.edu/profiles/dabholkar-siddhi/'
+tech:
+  - Power BI
+  - Database Administration
+  - Canvas
+  - Blackboard
+  - YuJa Panorama
+  - Echo360
+  - Perusall
+  - Panopto
+  - ServiceNow
+  - Confluence
 ---
 
 - As a graduate assistant at University of Illinois Chicago: Provided **Tier-2 technical support** for enterprise learning platforms, including Blackboard and Canvas, troubleshooting authentication, LTI integrations, and cross-platform access issues for **20,000+ users**.

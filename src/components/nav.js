@@ -5,7 +5,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled, { css } from 'styled-components';
 import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
-import { useScrollDirection, usePrefersReducedMotion, useResume } from '@hooks';
+import { useActiveSection, useScrollDirection, usePrefersReducedMotion } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 
@@ -29,7 +29,6 @@ const StyledHeade = styled.header`
     padding: 0 25px;
   }
 `;
-
 
 const StyledHeader = styled.header`
   ${({ theme }) => theme.mixins.flexBetween};
@@ -60,8 +59,8 @@ const StyledHeader = styled.header`
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.2);
-        box-shadow: 0 10px 30px -10px var(--navy-shadow);
+        background-color: rgba(10, 25, 47, 0.8);
+        box-shadow: 0 1px 0 var(--lightest-navy), var(--shadow-rest);
       `};
 
     ${props =>
@@ -161,18 +160,36 @@ const StyledLinks = styled.div`
           font-size: var(--fz-xxs);
           text-align: right;
         }
+
+        &:after {
+          content: '';
+          position: absolute;
+          right: 10px;
+          bottom: 3px;
+          left: 10px;
+          height: 1px;
+          background-color: var(--green);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.3s var(--easing);
+        }
+
+        &:hover:after,
+        &.active:after {
+          transform: scaleX(1);
+        }
+
+        &.active {
+          color: var(--green);
+        }
       }
     }
-  }
-
-  .resume-button {
-    ${({ theme }) => theme.mixins.smallButton};
-    margin-left: 15px;
   }
 `;
 
 const Nav = ({ isHome }) => {
-  const resume = useResume();
+  const activeSection = useActiveSection(isHome);
+  const linkClass = url => (url === `/#${activeSection}` ? 'active' : undefined);
   const [isMounted, setIsMounted] = useState(!isHome);
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
@@ -239,15 +256,12 @@ const Nav = ({ isHome }) => {
                 {navLinks &&
                   navLinks.map(({ url, name }, i) => (
                     <li key={i}>
-                      <Link to={url}>{name}</Link>
+                      <Link to={url} className={linkClass(url)}>
+                        {name}
+                      </Link>
                     </li>
                   ))}
               </ol>
-              {resume && (
-                <a className="resume-button" href={resume} target="_blank" rel="noopener noreferrer">
-                  Resume
-                </a>
-              )}
             </StyledLinks>
 
             <Menu />
@@ -270,17 +284,14 @@ const Nav = ({ isHome }) => {
                     navLinks.map(({ url, name }, i) => (
                       <CSSTransition key={i} classNames={fadeDownClass} timeout={timeout}>
                         <li key={i} style={{ transitionDelay: `${isHome ? i * 100 : 0}ms` }}>
-                          <Link to={url}>{name}</Link>
+                          <Link to={url} className={linkClass(url)}>
+                            {name}
+                          </Link>
                         </li>
                       </CSSTransition>
                     ))}
                 </TransitionGroup>
               </ol>
-              {resume && (
-                <a className="resume-button" href={resume} target="_blank" rel="noopener noreferrer">
-                  Resume
-                </a>
-              )}
             </StyledLinks>
 
             <TransitionGroup component={null}>

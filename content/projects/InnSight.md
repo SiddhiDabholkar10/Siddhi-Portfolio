@@ -13,4 +13,4 @@ tech:
 showInProjects: true
 ---
 
-**A full-stack booking platform** where hosts publish listings and guests reserve dates. Built a REST API in Node.js and Express with JWT login, hashed passwords and Mongoose data models, plus a React 18 front end and photo uploads to AWS S3.
+**A full-stack booking platform** where hosts publish listings and guests reserve dates. Built a **REST API in Node.js and Express** with JWT login, hashed passwords and Mongoose data models, plus a **React 18 front end** and photo uploads to AWS S3.

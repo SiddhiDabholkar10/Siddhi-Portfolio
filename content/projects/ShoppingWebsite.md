@@ -13,4 +13,4 @@ tech:
 showInProjects: true
 ---
 
-**A marketplace for handcrafted goods**, built during my LTIMindtree training. An ASP.NET Core API with Entity Framework Core and SQL Server supports separate customer, retailer and admin roles, with an Angular front end for products, carts, wishlists and orders.
+**A marketplace for handcrafted goods.** An **ASP.NET Core API** with Entity Framework Core and SQL Server supports **separate customer, retailer and admin roles**, with an Angular front end for products, carts, wishlists and orders.

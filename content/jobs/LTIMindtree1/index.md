@@ -6,6 +6,23 @@ tab: 'LTIMindtree'
 location: 'Mumbai, IN'
 range: 'June 2022 - July 2024'
 url: 'https://www.ltimindtree.com/'
+tech:
+  - Java
+  - Spring Boot
+  - Hibernate
+  - JUnit
+  - SQL Server
+  - React
+  - JavaScript
+  - jQuery
+  - Bootstrap
+  - .NET Core
+  - FastAPI
+  - WalkMe
+  - Salesforce
+  - Dynamics 365
+  - JD Edwards
+  - Azure DevOps
 ---
 
 - **Led the development of digital adoption solutions** for sales, accounting, billing and logistics teams, using WalkMe to simplify training, improve processes, and reduce manual work and streamline operational workflows.

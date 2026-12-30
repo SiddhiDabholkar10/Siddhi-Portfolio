@@ -78,7 +78,7 @@ const GlobalStyle = createGlobalStyle`
     color: var(--slate);
     font-family: var(--font-sans);
     font-size: var(--fz-xl);
-    line-height: 1.3;
+    line-height: 1.45;
 
     @media (max-width: 480px) {
       font-size: var(--fz-lg);
@@ -145,15 +145,16 @@ const GlobalStyle = createGlobalStyle`
 
   section {
     margin: 0 auto;
-    padding: 100px 0;
+    padding: 65px 0;
     max-width: 1000px;
+    scroll-margin-top: 30px; /* Keeps headings clear of the menu bar */
 
     @media (max-width: 768px) {
-      padding: 80px 0;
+      padding: 55px 0;
     }
 
     @media (max-width: 480px) {
-      padding: 60px 0;
+      padding: 45px 0;
     }
   }
 
@@ -167,11 +168,18 @@ const GlobalStyle = createGlobalStyle`
     font-weight: 600;
     color: var(--lightest-slate);
     line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  strong {
+    color: var(--lightest-slate);
+    font-weight: 600;
   }
 
   .big-heading {
     margin: 0;
     font-size: clamp(40px, 8vw, 80px);
+    letter-spacing: -0.025em;
   }
 
   .medium-heading {
@@ -181,6 +189,7 @@ const GlobalStyle = createGlobalStyle`
      .medium2-heading {
     margin: 0;
     font-size: clamp(35px, 7vw, 50px);
+    letter-spacing: -0.02em;
   }
 
   .numbered-heading {
@@ -217,7 +226,7 @@ const GlobalStyle = createGlobalStyle`
       width: 300px;
       height: 1px;
       margin-left: 20px;
-      background-color: var(--lightest-navy);
+      background: linear-gradient(90deg, var(--lightest-navy) 50%, transparent);
 
       @media (max-width: 1080px) {
         width: 200px;
@@ -362,6 +371,44 @@ const GlobalStyle = createGlobalStyle`
   code {
     font-family: var(--font-mono);
     font-size: var(--fz-md);
+  }
+
+  /* Soft light that follows the mouse across a card (see usePointerGlow) */
+  .glow:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      340px circle at var(--glow-x, 50%) var(--glow-y, 0%),
+      var(--green-tint),
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--easing);
+  }
+
+  @media (hover: hover) {
+    .glow:hover:before {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *:before,
+    *:after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   .skip-to-content {

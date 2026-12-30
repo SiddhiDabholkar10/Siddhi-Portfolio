@@ -157,33 +157,30 @@ const StyledProject = styled.li`
   }
 
   .project-description {
-    ${({ theme }) => theme.mixins.boxShadow};
-    position: relative;
+    ${({ theme }) => theme.mixins.card};
     z-index: 2;
     padding: 25px;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
     color: var(--light-slate);
     font-size: var(--fz-lg);
     text-align: left;
 
     @media (max-width: 768px) {
       padding: 20px 0;
+      border: 0;
       background-color: transparent;
       box-shadow: none;
 
       &:hover {
         box-shadow: none;
       }
+
+      &:before {
+        display: none;
+      }
     }
 
     a {
       ${({ theme }) => theme.mixins.inlineLink};
-    }
-
-    strong {
-      color: var(--white);
-      font-weight: 500;
     }
 
     ul {
@@ -277,16 +274,29 @@ const StyledProject = styled.li`
       opacity: 0.25;
     }
 
+    border-radius: var(--border-radius);
+
     a {
+      display: block;
       width: 100%;
       height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--lightest-navy);
       border-radius: var(--border-radius);
-      vertical-align: middle;
+    }
+
+    @media (hover: hover) and (min-width: 769px) {
+      &:hover a {
+        border-color: var(--green-line);
+      }
+
+      &:hover .img {
+        transform: scale(1.03);
+      }
     }
 
     .img {
-      border: 1px solid var(--lightest-navy);
-      border-radius: var(--border-radius);
+      transition: transform 0.6s var(--easing);
 
       @media (max-width: 768px) {
         object-fit: cover;
@@ -363,7 +373,7 @@ const Featured = () => {
                     </h3>
 
                     <div
-                      className="project-description"
+                      className="project-description glow"
                       dangerouslySetInnerHTML={{ __html: html }}
                     />
 

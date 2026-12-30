@@ -4,7 +4,7 @@ import { Link } from 'gatsby';
 import styled from 'styled-components';
 import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
-import { useOnClickOutside, useResume } from '@hooks';
+import { useOnClickOutside } from '@hooks';
 
 const StyledMenu = styled.div`
   display: none;
@@ -147,15 +147,9 @@ const StyledSidebar = styled.aside`
     }
   }
 
-  .resume-button {
-    ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 10px;
-  }
-
 `;
 
 const Menu = () => {
-  const resume = useResume();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -264,11 +258,6 @@ const Menu = () => {
                   </li>
                 ))}
               </ol>
-            )}
-            {resume && (
-              <a className="resume-button" href={resume} target="_blank" rel="noopener noreferrer">
-                Resume
-              </a>
             )}
           </nav>
         </StyledSidebar>

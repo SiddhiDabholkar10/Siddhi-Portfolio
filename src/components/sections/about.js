@@ -22,11 +22,7 @@ const StyledText = styled.div`
   .lead {
     color: var(--lightest-slate);
     font-size: var(--fz-xxl);
-  }
-
-  strong {
-    color: var(--lightest-slate);
-    font-weight: 500;
+    line-height: 1.35;
   }
 `;
 const StyledSkills = styled.table`
@@ -51,8 +47,18 @@ const StyledSkills = styled.table`
       border-bottom: 1px solid var(--lightest-navy);
     }
 
-    &:hover {
-      background-color: var(--light-navy);
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--light-navy);
+
+        th {
+          box-shadow: inset 2px 0 0 var(--green);
+        }
+
+        td {
+          color: var(--lightest-slate);
+        }
+      }
     }
   }
 
@@ -66,13 +72,15 @@ const StyledSkills = styled.table`
     width: 34%;
     color: var(--green);
     font-family: var(--font-mono);
-    font-size: var(--fz-sm);
+    font-size: var(--fz-xs);
     font-weight: 400;
+    transition: var(--transition);
   }
 
   td {
     color: var(--light-slate);
     font-size: var(--fz-lg);
+    transition: var(--transition);
   }
 
   /* On phones each group sits above its tools */
@@ -124,7 +132,7 @@ const StyledPic = styled.div`
     .img {
       position: relative;
       border-radius: var(--border-radius);
-      
+
       transition: var(--transition);
     }
 
@@ -189,22 +197,20 @@ const About = () => {
             </p>
 
             <p>
-              I started at <strong>LTIMindtree</strong>, building step-by-step guidance inside the
-              systems that sales and billing teams used every day. Running test calls with more than
-              50 billing staff at a time taught me that good software starts with how people
-              actually work.
+              I started at LTIMindtree, building step-by-step guidance inside the systems that sales
+              and billing teams used every day. Running test calls with more than 50 billing staff
+              at a time taught me that good software starts with how people actually work.
             </p>
 
             <p>
-              Since then I've worked on credit management software at <strong>Bectran</strong> and
-              nursing home data at <strong>Helios Healthcare Advisors</strong>, where the numbers
-              have to be right before anyone makes a decision with them.
+              Since then I've worked on credit management software at Bectran and nursing home data
+              at Helios Healthcare Advisors, where the numbers have to be right before anyone makes
+              a decision with them.
             </p>
 
             <p>
-              Outside work, I'm building <strong>PaperPilot</strong>, an AI research assistant that
-              checks its own sources, and <strong>SmartApplicationBot</strong>, a job tracker that
-              updates itself by reading email.
+              Outside work, I'm building PaperPilot, an AI research assistant that checks its own
+              sources, and SmartApplicationBot, a job tracker that updates itself by reading email.
             </p>
           </div>
         </StyledText>

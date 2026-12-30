@@ -19,5 +19,5 @@ tech:
 **An AI research assistant that answers questions from 803 research papers and shows where each answer came from.**
 
 - **The problem:** AI tools can sound confident and still be wrong.
-- **What I built:** a team of AI agents that find the evidence, judge whether it's good enough, write the answer and check each cited sentence against its source.
-- **The result:** on 100 test questions, it cited 71% of the papers it should have on average, and every expected paper on 58 of them.
+- **What I built:** a team of **AI agents** that find the evidence, judge whether it's good enough, write the answer and **check each cited sentence against its source**.
+- **The result:** on 100 test questions, it **cited 71% of the papers** it should have on average, and every expected paper on 58 of them.

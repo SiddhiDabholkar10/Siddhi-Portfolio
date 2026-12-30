@@ -13,7 +13,8 @@ const variables = css`
     --lightest-slate: #ccd6f6;
     --white: #e6f1ff;
     --green: #32ff7e;
-    --green-tint: rgba(100, 255, 218, 0.1);
+    --green-tint: rgba(50, 255, 126, 0.08);
+    --green-line: rgba(50, 255, 126, 0.4);
     --pink: #f57dff;
     --blue: #57cbff;
 
@@ -30,15 +31,21 @@ const variables = css`
     --fz-xxl: 22px;
     --fz-heading: 32px;
 
-    --border-radius: 4px;
+    --border-radius: 8px;
+
+    /* One shadow scale: resting, raised on hover, and a green glow for buttons */
+    --shadow-rest: 0 1px 2px rgba(2, 12, 27, 0.4), 0 8px 24px -12px var(--navy-shadow);
+    --shadow-raised: 0 2px 4px rgba(2, 12, 27, 0.4), 0 24px 48px -16px rgba(2, 12, 27, 0.9);
+    --shadow-glow: 0 8px 24px -8px rgba(50, 255, 126, 0.35);
     --nav-height: 80px;
     --nav-scroll-height: 70px;
 
-    --tab-height: 42px;
-    --tab-width: 120px;
+    --tab-height: 56px;
+    --tab-gap: 8px;
+    --tab-width: 160px;
 
-    --easing: cubic-bezier(0.645, 0.045, 0.355, 1);
-    --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    --easing: cubic-bezier(0.22, 0.8, 0.3, 1);
+    --transition: all 0.3s var(--easing);
 
     --hamburger-width: 30px;
 

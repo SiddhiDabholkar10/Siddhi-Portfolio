@@ -2,20 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { navDelay, loaderDelay } from '@utils';
-import { usePrefersReducedMotion, useResume } from '@hooks';
+import { usePrefersReducedMotion } from '@hooks';
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
   flex-direction: column;
   align-items: centre;
   min-height: 100vh;
-  height: 100vh;
-  padding: 0;
-
-  @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
-    height: auto;
-    padding-top: var(--nav-height);
-  }
+  padding: var(--nav-height) 0;
 
   h1 {
     margin: 0 0 30px 4px;
@@ -34,17 +28,13 @@ const StyledHeroSection = styled.section`
     color: var(--slate);
     line-height: 1.1;
     text-align: center;
+    text-wrap: balance;
   }
 
   p {
-    margin: 20px 0 0;
-    max-width: 100%;
+    margin: 25px auto 0;
+    max-width: 820px;
     text-align: center;
-  }
-
-  strong {
-    color: var(--lightest-slate);
-    font-weight: 500;
   }
 
   .hero-links {
@@ -61,7 +51,6 @@ const StyledHeroSection = styled.section`
 `;
 
 const Hero = () => {
-  const resume = useResume();
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -83,20 +72,16 @@ const Hero = () => {
   );
   const four = (
     <p>
-      I'm a software engineer with <strong>3 years of experience</strong> in healthcare, finance and
-      enterprise software. I've cut a <strong>three-hour process to 25 minutes</strong>, reduced{' '}
-      <strong>support requests by 45%</strong>, and built monitoring for a nightly update of{' '}
-      <strong>12 healthcare datasets</strong>.
+      I'm a Software Engineer with a <strong>Master's in Computer Science</strong> and{' '}
+      <strong>3 years of experience</strong> building scalable web applications, backend systems,
+      and intelligent software solutions. I'm particularly strong in Java, Python, JavaScript,
+      backend development, cloud-based applications, and applied AI. I enjoy solving complex
+      problems and building software that is reliable, efficient, and user-focused.
     </p>
   );
   const five = (
     <div className="hero-links">
       <a href="#projects">See my work</a>
-      {resume && (
-        <a href={resume} target="_blank" rel="noopener noreferrer">
-          Resume
-        </a>
-      )}
     </div>
   );
   const items = [one, two, three, four, five];

@@ -14,9 +14,11 @@ const button = css`
 
   &:hover,
   &:focus-visible {
+    color: var(--green);
     outline: none;
-    box-shadow: 4px 4px 0 0 var(--green);
-    transform: translate(-5px, -5px);
+    background-color: var(--green-tint);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
   }
   &:after {
     display: none !important;
@@ -100,9 +102,11 @@ const mixins = {
 
     &:hover,
     &:focus-visible {
+      color: var(--green);
       outline: none;
-      box-shadow: 3px 3px 0 0 var(--green);
-      transform: translate(-4px, -4px);
+      background-color: var(--green-tint);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
     }
     &:after {
       display: none !important;
@@ -123,9 +127,11 @@ const mixins = {
 
     &:hover,
     &:focus-visible {
+      color: var(--green);
       outline: none;
-      box-shadow: 4px 4px 0 0 var(--green);
-      transform: translate(-5px, -5px);
+      background-color: var(--green-tint);
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
     }
     &:after {
       display: none !important;
@@ -133,12 +139,28 @@ const mixins = {
   `,
 
   boxShadow: css`
-    box-shadow: 0 10px 30px -15px var(--navy-shadow);
+    box-shadow: var(--shadow-rest);
     transition: var(--transition);
 
     &:hover,
     &:focus-visible {
-      box-shadow: 0 20px 30px -15px var(--navy-shadow);
+      box-shadow: var(--shadow-raised);
+    }
+  `,
+
+  /* Shared card look. Add the "glow" class for the light that follows the mouse. */
+  card: css`
+    position: relative;
+    border: 1px solid var(--lightest-navy);
+    border-radius: var(--border-radius);
+    background-color: var(--light-navy);
+    box-shadow: var(--shadow-rest);
+    transition: var(--transition);
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--green-line);
+      box-shadow: var(--shadow-raised);
     }
   `,
 

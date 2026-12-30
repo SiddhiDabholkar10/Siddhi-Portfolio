@@ -1,20 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
+import { srConfig } from '@config';
+import sr from '@utils/sr';
+import { usePrefersReducedMotion } from '@hooks';
 import { IconAward } from '@components/icons';
 
 const StyledCertificationsSection = styled.section`
-  
-  margin: 0 auto;
-  
-  padding-top: 150px;
-
-  h2 {
-    font-size: var(--fz-heading);
-    color: var(--lightest-slate);
-    margin-bottom: 40px;
-    text-align: center;
-  }
-
   ul {
     list-style: none;
     padding: 0;
@@ -34,19 +25,15 @@ const StyledCertificationsSection = styled.section`
   }
 
   a {
-    ${({ theme }) => theme.mixins.boxShadow};
+    ${({ theme }) => theme.mixins.card};
     display: flex;
     align-items: center;
     gap: 20px;
     width: 100%;
     padding: 22px 25px;
-    border: 1px solid var(--lightest-navy);
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
 
     &:hover,
     &:focus-visible {
-      border-color: var(--green);
       transform: translateY(-5px);
 
       .name {
@@ -112,26 +99,37 @@ const certifications = [
   },
 ];
 
-const Certifications = () => (
-  <StyledCertificationsSection id="certifications">
-     <h2 className="numbered-heading" >
-        Certifications
-      </h2>
+const Certifications = () => {
+  const revealContainer = useRef(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
-    <ul>
-      {certifications.map((cert, i) => (
-        <li key={i}>
-          <a href={cert.url} target="_blank" rel="noopener noreferrer">
-            <IconAward />
-            <span>
-              <span className="name">{cert.name}</span>
-              <span className="issuer">{cert.issuer}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </StyledCertificationsSection>
-);
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      return;
+    }
+
+    sr.reveal(revealContainer.current, srConfig());
+  }, []);
+
+  return (
+    <StyledCertificationsSection id="certifications" ref={revealContainer}>
+      <h2 className="numbered-heading">Certifications</h2>
+
+      <ul>
+        {certifications.map((cert, i) => (
+          <li key={i}>
+            <a className="glow" href={cert.url} target="_blank" rel="noopener noreferrer">
+              <IconAward />
+              <span>
+                <span className="name">{cert.name}</span>
+                <span className="issuer">{cert.issuer}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </StyledCertificationsSection>
+  );
+};
 
 export default Certifications;

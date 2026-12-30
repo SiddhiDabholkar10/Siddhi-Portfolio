@@ -11,4 +11,4 @@ tech:
 showInProjects: true
 ---
 
-**A compiler front end in C** for Bluejay, a statically typed language. It tokenizes with Flex, parses with Yacc into an abstract syntax tree, then resolves symbols, checks types and lays out stack frames for function calls.
+**A compiler front end in C** for Bluejay, a statically typed language. It tokenizes with Flex, parses with Yacc into an abstract syntax tree, then **resolves symbols, checks types and lays out stack frames** for function calls.

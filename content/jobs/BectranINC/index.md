@@ -6,6 +6,18 @@ tab: 'Bectran'
 location: 'Chicago, IL'
 range: 'May 2025 - August 2025'
 url: 'https://bectran.com/'
+tech:
+  - Java
+  - J2EE
+  - JavaServer Faces
+  - Spring Boot
+  - Hibernate
+  - ActiveMQ
+  - Quartz
+  - MySQL
+  - Tomcat
+  - Maven
+  - Amazon Q Developer
 ---
 
 - **Migrated legacy enterprise application to JDK 17/Tomcat 10**, using Amazon Q to analyze source files, upgrade Maven dependencies, and refactor the codebase, resolving integration issues and improving application maintainability.

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { srConfig, email } from '@config';
 import sr from '@utils/sr';
 import IconLinkedin from '@components/icons/linkedin';
-import { usePrefersReducedMotion, useResume } from '@hooks';
+import { usePrefersReducedMotion } from '@hooks';
 import IconGitHub from '@components/icons/github';
 
 const StyledContactSection = styled.section`
@@ -78,7 +78,6 @@ const StyledContactSection = styled.section`
 `;
 
 const Contact = () => {
-  const resume = useResume();
   const revealContainer = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -114,14 +113,6 @@ const Contact = () => {
         <a href="https://github.com/SiddhiDabholkar10" target="_blank" rel="noopener noreferrer">
           <IconGitHub/>
         </a>
-        {resume && (
-          <>
-            &nbsp;&nbsp;
-            <a href={resume} target="_blank" rel="noopener noreferrer">
-              Resume
-            </a>
-          </>
-        )}
        
       </div>
       </StyledContactSection>
