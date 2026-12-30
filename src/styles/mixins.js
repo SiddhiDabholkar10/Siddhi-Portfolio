@@ -1,9 +1,9 @@
 import { css } from 'styled-components';
 
 const button = css`
-  color: var(--green);
-  background-color: transparent;
-  border: 1px solid var(--green);
+  color: var(--button-text);
+  background-color: var(--button-background);
+  border: 1px solid var(--button-border);
   border-radius: var(--border-radius);
   font-size: var(--fz-xs);
   font-family: var(--font-mono);
@@ -14,9 +14,9 @@ const button = css`
 
   &:hover,
   &:focus-visible {
-    color: var(--green);
+    color: var(--button-text);
     outline: none;
-    background-color: var(--green-tint);
+    background-color: var(--button-hover);
     box-shadow: var(--shadow-glow);
     transform: translateY(-2px);
   }
@@ -89,9 +89,9 @@ const mixins = {
   button,
 
   smallButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
+    color: var(--button-text);
+    background-color: var(--button-background);
+    border: 1px solid var(--button-border);
     border-radius: var(--border-radius);
     padding: 0.75rem 1rem;
     font-size: var(--fz-xs);
@@ -102,9 +102,9 @@ const mixins = {
 
     &:hover,
     &:focus-visible {
-      color: var(--green);
+      color: var(--button-text);
       outline: none;
-      background-color: var(--green-tint);
+      background-color: var(--button-hover);
       box-shadow: var(--shadow-glow);
       transform: translateY(-2px);
     }
@@ -114,9 +114,9 @@ const mixins = {
   `,
 
   bigButton: css`
-    color: var(--green);
-    background-color: transparent;
-    border: 1px solid var(--green);
+    color: var(--button-text);
+    background-color: var(--button-background);
+    border: 1px solid var(--button-border);
     border-radius: var(--border-radius);
     padding: 1.25rem 1.75rem;
     font-size: var(--fz-sm);
@@ -127,9 +127,9 @@ const mixins = {
 
     &:hover,
     &:focus-visible {
-      color: var(--green);
+      color: var(--button-text);
       outline: none;
-      background-color: var(--green-tint);
+      background-color: var(--button-hover);
       box-shadow: var(--shadow-glow);
       transform: translateY(-2px);
     }

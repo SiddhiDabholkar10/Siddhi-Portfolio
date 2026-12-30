@@ -2,6 +2,8 @@ import { css } from 'styled-components';
 
 const variables = css`
   :root {
+    color-scheme: dark;
+
     --dark-navy: #020c1b;
     --navy: #0a192f;
     --light-navy: #112240;
@@ -17,6 +19,15 @@ const variables = css`
     --green-line: rgba(50, 255, 126, 0.4);
     --pink: #f57dff;
     --blue: #57cbff;
+    --nav-background: rgba(10, 25, 47, 0.8);
+
+    /* Light mode gives these their own colors, see LightMode.js */
+    --button-background: transparent;
+    --button-hover: var(--green-tint);
+    --button-text: var(--green);
+    --button-border: var(--green);
+    --tab-background: var(--green-tint);
+    --tab-text: var(--green);
 
     --font-sans: 'Calibre', 'Inter', 'San Francisco', 'SF Pro Text', -apple-system, system-ui,
       sans-serif;

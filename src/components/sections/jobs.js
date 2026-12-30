@@ -80,8 +80,8 @@ const StyledTabButton = styled.button`
   padding: 0 18px;
   border-left: 2px solid var(--lightest-navy);
   border-radius: 0 var(--border-radius) var(--border-radius) 0;
-  background-color: ${({ isActive }) => (isActive ? 'var(--green-tint)' : 'var(--light-navy)')};
-  color: ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--lightest-slate)')};
+  background-color: ${({ isActive }) => (isActive ? 'var(--tab-background)' : 'var(--light-navy)')};
+  color: ${({ isActive }) => (isActive ? 'var(--tab-text)' : 'var(--lightest-slate)')};
   font-family: var(--font-mono);
   font-size: var(--fz-md);
   line-height: 1.25;
@@ -107,13 +107,16 @@ const StyledTabButton = styled.button`
 
   &:hover,
   &:focus {
+    color: ${({ isActive }) => (isActive ? 'var(--tab-text)' : 'var(--green)')};
     background-color: ${({ isActive }) =>
-    isActive ? 'var(--green-tint)' : 'var(--lightest-navy)'};
+    isActive ? 'var(--tab-background)' : 'var(--lightest-navy)'};
   }
 
   @media (max-width: 768px) {
+    max-width: 210px;
     padding: 0 15px;
     font-size: var(--fz-sm);
+    white-space: normal;
   }
   @media (max-width: 600px) {
     justify-content: center;
@@ -121,7 +124,7 @@ const StyledTabButton = styled.button`
     width: var(--tab-width);
     height: auto;
     min-height: 60px;
-    padding: 10px 12px;
+    padding: 10px 6px;
     border-left: 0;
     border-bottom: 2px solid var(--lightest-navy);
     border-radius: var(--border-radius) var(--border-radius) 0 0;

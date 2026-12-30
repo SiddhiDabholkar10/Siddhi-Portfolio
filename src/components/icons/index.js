@@ -14,6 +14,8 @@ export { default as IconGeeksForGeeks } from './geeksforgeeks';
 export { default as IconEmail } from './gmail';
 export { default as IconLoader } from './loader';
 export { default as IconLogo } from './logo';
+export { default as IconMoon } from './moon';
 export { default as IconPlayStore } from './playstore';
 export { default as IconStar } from './star';
+export { default as IconSun } from './sun';
 export { default as IconTwitter } from './twitter';

@@ -1,12 +1,9 @@
 import { useState, useEffect } from 'react';
 
 // A section without an id (More Projects) belongs to the named one before it
-const getSectionId = section => {
-  let el = section;
-  while (el && !el.id) {
-    el = el.previousElementSibling;
-  }
-  return el ? el.id : null;
+const getSectionId = (sections, section) => {
+  const named = sections.slice(0, sections.indexOf(section) + 1).filter(({ id }) => id);
+  return named.length ? named[named.length - 1].id : null;
 };
 
 /**
@@ -20,17 +17,19 @@ const useActiveSection = isHome => {
       return;
     }
 
+    const sections = Array.from(document.querySelectorAll('main section'));
+
     const observer = new IntersectionObserver(
       entries => {
         const current = entries.find(entry => entry.isIntersecting);
         if (current) {
-          setActiveId(getSectionId(current.target));
+          setActiveId(getSectionId(sections, current.target));
         }
       },
       { rootMargin: '-50% 0px -50% 0px' },
     );
 
-    document.querySelectorAll('main > section').forEach(el => observer.observe(el));
+    sections.forEach(el => observer.observe(el));
 
     return () => observer.disconnect();
   }, [isHome]);

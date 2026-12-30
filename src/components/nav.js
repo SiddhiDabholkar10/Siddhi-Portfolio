@@ -6,7 +6,7 @@ import styled, { css } from 'styled-components';
 import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
 import { useActiveSection, useScrollDirection, usePrefersReducedMotion } from '@hooks';
-import { Menu } from '@components';
+import { Menu, ThemeToggle } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 
 const StyledHeade = styled.header`
@@ -59,7 +59,7 @@ const StyledHeader = styled.header`
       css`
         height: var(--nav-scroll-height);
         transform: translateY(0px);
-        background-color: rgba(10, 25, 47, 0.8);
+        background-color: var(--nav-background);
         box-shadow: 0 1px 0 var(--lightest-navy), var(--shadow-rest);
       `};
 
@@ -133,6 +133,7 @@ const StyledNav = styled.nav`
 const StyledLinks = styled.div`
   display: flex;
   align-items: center;
+  margin-left: auto;
 
   @media (max-width: 1000px) {
     display: none;
@@ -149,6 +150,8 @@ const StyledLinks = styled.div`
       position: relative;
       counter-increment: item 1;
       font-size: var(--fz-xs);
+      /* The stagger is for the intro only, not for theme changes */
+      transition-property: opacity, transform;
 
       a {
         padding: 10px;
@@ -264,6 +267,8 @@ const Nav = ({ isHome }) => {
               </ol>
             </StyledLinks>
 
+            <ThemeToggle />
+
             <Menu />
           </>
         ) : (
@@ -293,6 +298,14 @@ const Nav = ({ isHome }) => {
                 </TransitionGroup>
               </ol>
             </StyledLinks>
+
+            <TransitionGroup component={null}>
+              {isMounted && (
+                <CSSTransition classNames={fadeClass} timeout={timeout}>
+                  <ThemeToggle />
+                </CSSTransition>
+              )}
+            </TransitionGroup>
 
             <TransitionGroup component={null}>
               {isMounted && (

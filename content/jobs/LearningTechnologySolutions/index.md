@@ -1,6 +1,6 @@
 ---
 date: '2025-08-14'
-title: 'Graduate Assistant, Learning Technology Solutions'
+title: 'Application Support Graduate Assistant'
 company: 'University of Illinois Chicago'
 tab: 'UIC'
 location: 'Chicago, IL'

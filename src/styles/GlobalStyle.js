@@ -3,6 +3,7 @@ import fonts from './fonts';
 import variables from './variables';
 import TransitionStyles from './TransitionStyles';
 import PrismStyles from './PrismStyles';
+import LightMode from './LightMode';
 
 const GlobalStyle = createGlobalStyle`
   ${fonts};
@@ -75,6 +76,7 @@ const GlobalStyle = createGlobalStyle`
     -moz-osx-font-smoothing: grayscale;
     -webkit-font-smoothing: antialiased;
     background-color: var(--navy);
+    transition: background-color 0.3s var(--easing);
     color: var(--slate);
     font-family: var(--font-sans);
     font-size: var(--fz-xl);
@@ -497,6 +499,8 @@ const GlobalStyle = createGlobalStyle`
   ${TransitionStyles};
 
   ${PrismStyles};
+
+  ${LightMode};
 `;
 
 export default GlobalStyle;

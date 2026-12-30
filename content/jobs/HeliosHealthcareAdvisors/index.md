@@ -2,7 +2,7 @@
 date: '2026-07-30'
 title: 'Product Engineer'
 company: 'Helios Healthcare Advisors'
-tab: 'Helios'
+tab: 'Helios Healthcare Advisors'
 location: 'Chicago, IL'
 range: 'July 2026 - Current'
 url: 'https://helioshca.com/about/'

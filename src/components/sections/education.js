@@ -84,8 +84,8 @@ const StyledTabButton = styled.button`
   padding: 0 18px;
   border-left: 2px solid var(--lightest-navy);
   border-radius: 0 var(--border-radius) var(--border-radius) 0;
-  background-color: ${({ isActive }) => (isActive ? 'var(--green-tint)' : 'var(--light-navy)')};
-  color: ${({ isActive }) => (isActive ? 'var(--green)' : 'var(--lightest-slate)')};
+  background-color: ${({ isActive }) => (isActive ? 'var(--tab-background)' : 'var(--light-navy)')};
+  color: ${({ isActive }) => (isActive ? 'var(--tab-text)' : 'var(--lightest-slate)')};
   font-family: var(--font-mono);
   font-size: var(--fz-md);
   line-height: 1.25;
@@ -110,8 +110,9 @@ const StyledTabButton = styled.button`
 
   &:hover,
   &:focus {
+    color: ${({ isActive }) => (isActive ? 'var(--tab-text)' : 'var(--green)')};
     background-color: ${({ isActive }) =>
-    isActive ? 'var(--green-tint)' : 'var(--lightest-navy)'};
+    isActive ? 'var(--tab-background)' : 'var(--lightest-navy)'};
   }
 
   @media (max-width: 768px) {

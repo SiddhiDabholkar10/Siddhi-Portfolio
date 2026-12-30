@@ -11,6 +11,11 @@ const StyledHeroSection = styled.section`
   min-height: 100vh;
   padding: calc(var(--nav-height) + clamp(35px, 11vh, 90px)) 0 60px;
 
+  /* The stagger is for the intro only, not for theme changes */
+  > div {
+    transition-property: opacity, transform;
+  }
+
   h1 {
     margin: 0 0 30px 4px;
     color: var(--green);
@@ -81,7 +86,7 @@ const Hero = () => {
   );
   const five = (
     <div className="hero-links">
-      <a href="#projects">See my work</a>
+      <a href="#jobs">See my work</a>
     </div>
   );
   const items = [one, two, three, four, five];
