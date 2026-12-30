@@ -8,7 +8,7 @@ tech:
   - Flask
   - Machine Learning
 
-showInProjects: true
+showInProjects: false
 ---
 
 Built a real estate price prediction model in Python (84.77% accuracy) using features like square footage, rooms, and location. Preprocessed data with NumPy and Pandas - handling missing values, outliers, and feature scaling, and compared Linear Regression, SVR, and Random Forest Regressor for performance evaluation.

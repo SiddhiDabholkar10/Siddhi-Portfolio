@@ -124,29 +124,57 @@ const About = () => {
     sr.reveal(revealContainer.current, srConfig());
   }, []);
 
-  const skills = ['Python','JavaScript','Node.js', 'React','MongoDB','MySQL', 'Java','Data Science', 'Machine Learning','Automation','WalkMe Digital Adoption Platform','Restful API', 'RAG','Vector Databases', 'LangChain','Docker'];
+  const skills = [
+    'Python',
+    'Java',
+    'JavaScript',
+    'C#',
+    'SQL',
+    'React',
+    'Spring Boot',
+    '.NET Core',
+    'Flask',
+    'FastAPI',
+    'PostgreSQL',
+    'Power BI',
+    'AWS',
+    'Docker',
+    'LangGraph',
+    'Pinecone',
+    'AI search (RAG)',
+    'Salesforce',
+    'WalkMe',
+  ];
 
   return (
     <StyledAboutSection id="about" ref={revealContainer}>
-      <h2 className="numbered-heading">About Me</h2>
+      <h2 className="numbered-heading">About</h2>
 
       <div className="inner">
         <StyledText>
           <div>
-            <p style={{justifyContent:'center', textAlign:'justify'}}>
-            Hello! My name is Siddhi, a  curious and creative mind currently exploring the limitless possibilities of Computer Science. 
-            I enjoy working across the stack but gravitate toward backend systems and AI-enabled applications, especially ones that do something meaningfully smart. Currently I'm working on ReasonHop,
-             teaching models to chain evidence across documents, and MadMath, a multi-agent math tutor where agents debate their way to the right answer.</p>
-
-            {/* <p>
-            Fast-forward to today, I’ve had the privilege of working as a Software Engineer at Software AG, tackling challenges like optimizing CI/CD pipelines, enhancing system security, and mentoring developers. Currently, as a Master’s student in Computer Science, I’m focused on building scalable, accessible, and user-centric products while advancing my skills in data science and full-stack development.
+            <p style={{ textAlign: 'justify' }}>
+              I'm Siddhi, a software engineer who enjoys finding out why something is broken almost
+              as much as fixing it.
             </p>
 
-            <p>
-            I’ve also built apps like a note management system and an employee info store, leveraging technologies like React, Node.js, and Docker to create seamless user experiences.
-            </p> */}
+            <p style={{ textAlign: 'justify' }}>
+              I started at LTIMindtree, where I built step-by-step guidance inside the systems that
+              sales and billing teams used every day. Running test calls with more than 50 billing
+              staff at a time taught me that good software starts with how people actually work.
+              Since then I've worked on credit management software at Bectran and nursing home data
+              at Helios Healthcare Advisors, where much of the work is making sure the numbers are
+              right before anyone makes a decision with them.
+            </p>
 
-            <p>Here are a few technologies I’ve been working with recently:</p>
+            <p style={{ textAlign: 'justify' }}>
+              Outside work, I'm building PaperPilot, an AI research assistant that checks its own
+              sources, and SmartApplicationBot, which keeps a job tracker up to date by reading
+              email. I also used to teach 10th to 12th grade students, and I still explain things a
+              few different ways until one clicks.
+            </p>
+
+            <p>What I work with:</p>
           </div>
 
           <ul className="skills-list">

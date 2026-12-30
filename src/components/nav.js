@@ -5,7 +5,7 @@ import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled, { css } from 'styled-components';
 import { navLinks } from '@config';
 import { loaderDelay } from '@utils';
-import { useScrollDirection, usePrefersReducedMotion } from '@hooks';
+import { useScrollDirection, usePrefersReducedMotion, useResume } from '@hooks';
 import { Menu } from '@components';
 import { IconLogo, IconHex } from '@components/icons';
 
@@ -135,7 +135,7 @@ const StyledLinks = styled.div`
   display: flex;
   align-items: center;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1000px) {
     display: none;
   }
 
@@ -165,9 +165,14 @@ const StyledLinks = styled.div`
     }
   }
 
+  .resume-button {
+    ${({ theme }) => theme.mixins.smallButton};
+    margin-left: 15px;
+  }
 `;
 
 const Nav = ({ isHome }) => {
+  const resume = useResume();
   const [isMounted, setIsMounted] = useState(!isHome);
   const scrollDirection = useScrollDirection('down');
   const [scrolledToTop, setScrolledToTop] = useState(true);
@@ -238,6 +243,11 @@ const Nav = ({ isHome }) => {
                     </li>
                   ))}
               </ol>
+              {resume && (
+                <a className="resume-button" href={resume} target="_blank" rel="noopener noreferrer">
+                  Resume
+                </a>
+              )}
             </StyledLinks>
 
             <Menu />
@@ -266,7 +276,11 @@ const Nav = ({ isHome }) => {
                     ))}
                 </TransitionGroup>
               </ol>
-
+              {resume && (
+                <a className="resume-button" href={resume} target="_blank" rel="noopener noreferrer">
+                  Resume
+                </a>
+              )}
             </StyledLinks>
 
             <TransitionGroup component={null}>

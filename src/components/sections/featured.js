@@ -182,6 +182,10 @@ const StyledProject = styled.li`
       font-weight: normal;
     }
 
+    p {
+      margin-bottom: 15px;
+    }
+
     ul li {
     margin-bottom: 8px;  
   }
@@ -353,7 +357,7 @@ const Featured = () => {
   return (
     <section id="projects">
       <h2 className="numbered-heading" ref={revealTitle}>
-        Projects I’ve Built
+        Projects
       </h2>
 
       <StyledProjectsGrid>

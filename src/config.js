@@ -15,7 +15,7 @@ module.exports = {
       url:'https://www.geeksforgeeks.org/user/siddhidabholkar17/'
     },
     {
-      name: 'Twitter',
+      name: 'LeetCode',
       url: 'https://leetcode.com/u/Siddhi_D_10/',
     },
     
@@ -24,30 +24,34 @@ module.exports = {
 
   navLinks: [
     {
-      name: 'About Me',
+      name: 'About',
       url: '/#about',
     },
     {
-      name: 'Work Experience',
+      name: 'Experience',
       url: '/#jobs',
+    },
+    {
+      name: 'Projects',
+      url: '/#projects',
     },
     {
       name: 'Education',
       url: '/#education',
     },
     {
-      name: 'Technical Projects',
-      url: '/#projects',
-    },
-    {
       name: 'Certifications',
       url: '/#certifications',
     },
     {
-      name: 'Contact Me',
+      name: 'Contact',
       url: '/#contact',
-    }
+    },
   ],
+
+  // Put this file in the static folder and restart: the Resume buttons then
+  // appear in the menu, hero and contact sections. Without it they stay hidden.
+  resumeFile: 'Siddhi_Dabholkar_Resume.pdf',
 
   colors: {
     green: '#64ffda',

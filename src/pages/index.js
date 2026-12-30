@@ -13,9 +13,9 @@ const IndexPage = ({ location }) => (
       <Hero />
       <About />
       <Jobs />
-      <Education/>
       <Featured />
       <Projects />
+      <Education />
       <Certifications/>
       <Contact />
     </StyledMainContainer>

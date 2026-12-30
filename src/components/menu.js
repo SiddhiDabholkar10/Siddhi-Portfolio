@@ -4,12 +4,12 @@ import { Link } from 'gatsby';
 import styled from 'styled-components';
 import { navLinks } from '@config';
 import { KEY_CODES } from '@utils';
-import { useOnClickOutside } from '@hooks';
+import { useOnClickOutside, useResume } from '@hooks';
 
 const StyledMenu = styled.div`
   display: none;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1000px) {
     display: block;
   }
 `;
@@ -17,7 +17,7 @@ const StyledMenu = styled.div`
 const StyledHamburgerButton = styled.button`
   display: none;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1000px) {
     ${({ theme }) => theme.mixins.flexCenter};
     position: relative;
     z-index: 10;
@@ -88,7 +88,7 @@ const StyledHamburgerButton = styled.button`
 const StyledSidebar = styled.aside`
   display: none;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1000px) {
     ${({ theme }) => theme.mixins.flexCenter};
     position: fixed;
     top: 0;
@@ -147,9 +147,15 @@ const StyledSidebar = styled.aside`
     }
   }
 
+  .resume-button {
+    ${({ theme }) => theme.mixins.bigButton};
+    margin-top: 10px;
+  }
+
 `;
 
 const Menu = () => {
+  const resume = useResume();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
@@ -209,7 +215,7 @@ const Menu = () => {
   };
 
   const onResize = e => {
-    if (e.currentTarget.innerWidth > 768) {
+    if (e.currentTarget.innerWidth > 1000) {
       setMenuOpen(false);
     }
   };
@@ -258,6 +264,11 @@ const Menu = () => {
                   </li>
                 ))}
               </ol>
+            )}
+            {resume && (
+              <a className="resume-button" href={resume} target="_blank" rel="noopener noreferrer">
+                Resume
+              </a>
             )}
           </nav>
         </StyledSidebar>

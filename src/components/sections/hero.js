@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import styled from 'styled-components';
 import { navDelay, loaderDelay } from '@utils';
-import { usePrefersReducedMotion } from '@hooks';
+import { usePrefersReducedMotion, useResume } from '@hooks';
 
 const StyledHeroSection = styled.section`
   ${({ theme }) => theme.mixins.flexCenter};
@@ -32,7 +32,8 @@ const StyledHeroSection = styled.section`
   h3 {
     margin-top: 5px;
     color: var(--slate);
-    line-height: 0.9;
+    line-height: 1.1;
+    text-align: center;
   }
 
   p {
@@ -41,9 +42,21 @@ const StyledHeroSection = styled.section`
     text-align: center;
   }
 
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+
+    a {
+      ${({ theme }) => theme.mixins.bigButton};
+    }
+  }
 `;
 
 const Hero = () => {
+  const resume = useResume();
   const [isMounted, setIsMounted] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -58,23 +71,30 @@ const Hero = () => {
 
   const one = <h1>Hi, my name is</h1>;
   const two = <h2 className="big-heading">Siddhi Dabholkar</h2>;
-  const three = <h3 className="medium2-heading">Software Engineer | Computer Science Graduate</h3>;
-  const four = (
-    <>
-      <p>
-        <strong>Welcome to my portfolio! </strong>
-      </p>
-      <p style={{ textAlign: 'center' }}>
-        {' '}
-        I'm a Software Engineer with over 3 years of experience building scalable web applications,
-        backend systems, and intelligent software solutions. I'm particularly strong in Java,
-        Python, JavaScript, backend development, cloud-based applications, and applied AI. I enjoy
-        solving complex problems and building software that is reliable, efficient, and
-        user-focused.
-      </p>
-    </>
+  const three = (
+    <h3 className="medium2-heading">
+      I build software and data tools that business teams can trust.
+    </h3>
   );
-  const items = [one, two, three, four];
+  const four = (
+    <p>
+      I'm a software engineer with 3 years of experience in healthcare, finance and enterprise
+      software. I've cut a three-hour business process to 25 minutes, reduced support requests by
+      45%, and built monitoring that alerts the team when something changes or fails in a nightly
+      update of 12 healthcare datasets. I like working closely with the people who use what I build.
+    </p>
+  );
+  const five = (
+    <div className="hero-links">
+      <a href="#projects">See my work</a>
+      {resume && (
+        <a href={resume} target="_blank" rel="noopener noreferrer">
+          Resume
+        </a>
+      )}
+    </div>
+  );
+  const items = [one, two, three, four, five];
 
   return (
     <StyledHeroSection>

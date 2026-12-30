@@ -254,7 +254,7 @@ const Education = () => {
 
   return (
     <StyledJobsSection id="education" ref={revealContainer}>
-      <h2 className="numbered-heading">Academic Journey</h2>
+      <h2 className="numbered-heading">Education</h2>
 
       <div className="inner">
         <StyledTabList role="tablist" aria-label="Job tabs" onKeyDown={e => onKeyDown(e)}>

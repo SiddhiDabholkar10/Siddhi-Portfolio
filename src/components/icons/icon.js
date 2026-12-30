@@ -52,7 +52,7 @@ const Icon = ({ name }) => {
       return <IconPlayStore />;
     case 'Star':
       return <IconStar />;
-    case 'Twitter':
+    case 'LeetCode':
       return <IconTwitter />;
     default:
       return <IconExternal />;
